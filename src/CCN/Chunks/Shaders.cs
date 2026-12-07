@@ -1,7 +1,5 @@
 using System.Collections.Generic;
-using System.IO;
 using CTFAK.CCN.Chunks;
-using CTFAK.Core.Utils;
 using CTFAK.Memory;
 using CTFAK.Utils;
 
@@ -38,12 +36,14 @@ namespace CTFAK.MMFParser.EXE.Loaders
 			}
 		}
 	}
+
 	public class Shader : ChunkLoader
 	{
-		public List<ShaderParameter> Parameters = new List<ShaderParameter>();
+		public List<ShaderParameter> Parameters = [];
 		public string Name;
 		public string Data;
 		public int BackgroundTexture;
+
 		public override void Read(ByteReader reader)
 		{
 			var start = reader.Tell();
@@ -80,7 +80,6 @@ namespace CTFAK.MMFParser.EXE.Loaders
 					parameter.Name = reader.ReadAscii();
 				}
 			}
-			ShaderGenerator.CreateAndDumpShader(this);
 		}
 	}
 
@@ -89,6 +88,7 @@ namespace CTFAK.MMFParser.EXE.Loaders
 		public string Name;
 		public int Type;
 		public int Value;
+
 		public override void Read(ByteReader reader)
 		{
 			throw new System.NotImplementedException();
