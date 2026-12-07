@@ -108,7 +108,7 @@ namespace CTFAK.CCN
                             newChunk.Id != 8790 && // Frame Item Properties 2.5+
                             newChunk.Id != 8763 && // Copyright
                             newChunk.Id != 8750 && // Editor Filename
-                            newChunk.Id != 8740)    // App Name 
+                            newChunk.Id != 8740)    // App Name
                         continue;
                 }
                 //if (newChunk.Id == 32639) break;
@@ -362,7 +362,6 @@ namespace CTFAK.CCN
                         OnFrameLoaded?.Invoke(Frames.Count, header.NumberOfFrames);
                         if (frame.flags.GetFlag("DontInclude"))
                             break;
-                        Logger.Log($"Frame Found: {frame.name}.");
                         Frames.Add(frame);
                         break;
                     case 17664:

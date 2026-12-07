@@ -12,7 +12,6 @@ namespace CTFAK.CCN.Chunks
         {
             var filename = reader.ReadAscii();
             var data = reader.ReadBytes();
-            Logger.Log($"Found file {filename}, {data.Length}");
         }
     }
 }
