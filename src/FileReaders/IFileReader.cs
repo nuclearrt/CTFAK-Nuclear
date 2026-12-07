@@ -9,15 +9,15 @@ using System.Threading.Tasks;
 
 namespace CTFAK.FileReaders
 {
-    public interface IFileReader
-    {
-        string Name { get; }
+	public interface IFileReader
+	{
+		string Name { get; }
 
-        GameData getGameData();
-        void LoadGame(string gamePath);
-        Dictionary<int, Bitmap> getIcons();
-        void PatchMethods();
-        IFileReader Copy();
+		GameData getGameData();
+		void LoadGame(string gamePath);
+		Dictionary<int, Bitmap> getIcons();
+		void PatchMethods();
+		IFileReader Copy();
 
-    }
+	}
 }

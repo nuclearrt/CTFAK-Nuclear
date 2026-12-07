@@ -3,7 +3,7 @@ using CTFAK.Utils;
 
 namespace CTFAK.MMFParser.EXE.Loaders.Events.Parameters
 {
-    public class Filename : StringParam
-    {
-    }
+	public class Filename : StringParam
+	{
+	}
 }

@@ -5,10 +5,10 @@ using CTFAK.Utils;
 
 namespace CTFAK.MMFParser.EXE.Loaders.Events.Parameters
 {
-    public class ParameterCommon : ChunkLoader
-    {
-        public override void Read(ByteReader reader)
-        {
-        }
-    }
+	public class ParameterCommon : ChunkLoader
+	{
+		public override void Read(ByteReader reader)
+		{
+		}
+	}
 }

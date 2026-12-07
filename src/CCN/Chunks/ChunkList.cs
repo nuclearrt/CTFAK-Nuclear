@@ -2,11 +2,11 @@ using System.Collections.Generic;
 
 namespace CTFAK.CCN.Chunks
 {
-    public static class ChunkList
-    {
-        public static Dictionary<int, string> ChunkNames = new Dictionary<int, string>()
-                {
-                        { 4386,  "Preview" },                        // 0x1122
+	public static class ChunkList
+	{
+		public static Dictionary<int, string> ChunkNames = new Dictionary<int, string>()
+				{
+						{ 4386,  "Preview" },                        // 0x1122
             { 8738,  "Mini-Header" },                    // 0x2222
             { 8739,  "Header" },                         // 0x2223
             { 8740,  "Name" },                           // 0x2224
@@ -94,5 +94,5 @@ namespace CTFAK.CCN.Chunks
             { 32494, "Fusion 3 Seed" },                  // 0x7EEE
             { 32639, "Last Chunk" },                     // 0x7F7F
         };
-    }
+	}
 }

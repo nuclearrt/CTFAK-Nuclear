@@ -11,84 +11,84 @@ using System.Threading.Tasks;
 
 namespace CTFAK.Core.CCN.Chunks.Banks.SoundBank
 {
-    public class SoundBank : ChunkLoader
-    {
-        public static event CTFAKCore.SaveHandler OnSoundLoaded;
+	public class SoundBank : ChunkLoader
+	{
+		public static event CTFAKCore.SaveHandler OnSoundLoaded;
 
-        public int NumOfItems = 0;
-        public int References = 0;
-        public List<SoundItem> Items = new List<SoundItem>();
-        public bool IsCompressed = true;
+		public int NumOfItems = 0;
+		public int References = 0;
+		public List<SoundItem> Items = new List<SoundItem>();
+		public bool IsCompressed = true;
 
 		public string bankHash = "";
 
-        public override void Read(ByteReader reader)
-        {
-            Items = new List<SoundItem>();
-            NumOfItems = reader.ReadInt32();
+		public override void Read(ByteReader reader)
+		{
+			Items = new List<SoundItem>();
+			NumOfItems = reader.ReadInt32();
 
-            for (int i = 0; i < NumOfItems; i++)
-            {
-                if (Settings.Fusion3Seed && !Settings.isMFA) continue;
+			for (int i = 0; i < NumOfItems; i++)
+			{
+				if (Settings.Fusion3Seed && !Settings.isMFA) continue;
 
-                var item = new SoundItem();
+				var item = new SoundItem();
 
-                item.IsCompressed = IsCompressed;
-                item.Read(reader);
-                OnSoundLoaded?.Invoke(i, NumOfItems);
+				item.IsCompressed = IsCompressed;
+				item.Read(reader);
+				OnSoundLoaded?.Invoke(i, NumOfItems);
 				bankHash += item.Checksum;
 
-                Items.Add(item);
-            }
-        }
-    }
+				Items.Add(item);
+			}
+		}
+	}
 
-    public class SoundBase : ChunkLoader
-    {
-        public override void Read(ByteReader reader)
-        {
-        }
-    }
+	public class SoundBase : ChunkLoader
+	{
+		public override void Read(ByteReader reader)
+		{
+		}
+	}
 
-    public class SoundItem : SoundBase
-    {
-        public int Checksum;
-        public uint References;
-        public uint Flags;
-        public bool IsCompressed = false;
-        public uint Handle;
-        public string Name;
-        public byte[] Data;
-        public int Size;
+	public class SoundItem : SoundBase
+	{
+		public int Checksum;
+		public uint References;
+		public uint Flags;
+		public bool IsCompressed = false;
+		public uint Handle;
+		public string Name;
+		public byte[] Data;
+		public int Size;
 
 
-        public override void Read(ByteReader reader)
-        {
-            base.Read(reader);
-            var start = reader.Tell();
+		public override void Read(ByteReader reader)
+		{
+			base.Read(reader);
+			var start = reader.Tell();
 
-            Handle = reader.ReadUInt32();
-            Checksum = reader.ReadInt32();
+			Handle = reader.ReadUInt32();
+			Checksum = reader.ReadInt32();
 
-            References = reader.ReadUInt32();
-            var decompressedSize = reader.ReadInt32();
-            Flags = reader.ReadByte();
-            reader.Skip(3);
-            var res = reader.ReadInt32();
-            var nameLenght = reader.ReadInt32();
-            ByteReader soundData = new(new byte[0]);
-            if (IsCompressed && Flags != 33)
-            {
-                Size = reader.ReadInt32();
-                soundData = new ByteReader(Decompressor.DecompressBlock(reader, Size));
-            }
-            else
-                soundData = new ByteReader(reader.ReadBytes(decompressedSize));
+			References = reader.ReadUInt32();
+			var decompressedSize = reader.ReadInt32();
+			Flags = reader.ReadByte();
+			reader.Skip(3);
+			var res = reader.ReadInt32();
+			var nameLenght = reader.ReadInt32();
+			ByteReader soundData = new(new byte[0]);
+			if (IsCompressed && Flags != 33)
+			{
+				Size = reader.ReadInt32();
+				soundData = new ByteReader(Decompressor.DecompressBlock(reader, Size));
+			}
+			else
+				soundData = new ByteReader(reader.ReadBytes(decompressedSize));
 
-            Name = soundData.ReadWideString(nameLenght).Trim();
-            if (Flags == 33) soundData.Seek(0);
-            Data = soundData.ReadBytes((int)soundData.Size());
-            //Logger.Log(Name + " || " + Handle);
-        }
-    }
+			Name = soundData.ReadWideString(nameLenght).Trim();
+			if (Flags == 33) soundData.Seek(0);
+			Data = soundData.ReadBytes((int)soundData.Size());
+			//Logger.Log(Name + " || " + Handle);
+		}
+	}
 }

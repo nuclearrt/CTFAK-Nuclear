@@ -3,8 +3,8 @@ using CTFAK.Utils;
 
 namespace CTFAK.MMFParser.EXE.Loaders.Events.Parameters
 {
-    public class Remark : ParameterCommon
-    {
+	public class Remark : ParameterCommon
+	{
 
-    }
+	}
 }

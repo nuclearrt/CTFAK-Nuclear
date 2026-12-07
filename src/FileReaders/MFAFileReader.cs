@@ -10,51 +10,51 @@ using CTFAK.Utils;
 
 namespace CTFAK.EXE
 {
-    public class MFAFileReader : IFileReader
-    {
-        public string Name => "MFA";
-        public GameData game;
-        public MFAData mfa;
-        public GameData getGameData()
-        {
-            return game;
-        }
+	public class MFAFileReader : IFileReader
+	{
+		public string Name => "MFA";
+		public GameData game;
+		public MFAData mfa;
+		public GameData getGameData()
+		{
+			return game;
+		}
 
-        public MFAData getMfaData()
-        {
-            return mfa;
-        }
+		public MFAData getMfaData()
+		{
+			return mfa;
+		}
 
-        public int ReadHeader(ByteReader reader)
-        {
-            throw new System.NotImplementedException();
-        }
+		public int ReadHeader(ByteReader reader)
+		{
+			throw new System.NotImplementedException();
+		}
 
-        public void LoadGame(string gamePath)
-        {
-            var reader = new ByteReader(gamePath, System.IO.FileMode.Open);
-            mfa = new MFAData();
-            Settings.isMFA = true;
-            mfa.Read(reader);
-            Settings.isMFA = false;
-        }
+		public void LoadGame(string gamePath)
+		{
+			var reader = new ByteReader(gamePath, System.IO.FileMode.Open);
+			mfa = new MFAData();
+			Settings.isMFA = true;
+			mfa.Read(reader);
+			Settings.isMFA = false;
+		}
 
-        public Dictionary<int, Bitmap> getIcons()
-        {
-            return new Dictionary<int, Bitmap>();
-        }
+		public Dictionary<int, Bitmap> getIcons()
+		{
+			return new Dictionary<int, Bitmap>();
+		}
 
-        public void PatchMethods()
-        {
-            Settings.gameType = Settings.GameType.NORMAL;
-        }
+		public void PatchMethods()
+		{
+			Settings.gameType = Settings.GameType.NORMAL;
+		}
 
-        public IFileReader Copy()
-        {
-            MFAFileReader reader = new MFAFileReader();
-            reader.game = game;
-            reader.mfa = mfa;
-            return reader;
-        }
-    }
+		public IFileReader Copy()
+		{
+			MFAFileReader reader = new MFAFileReader();
+			reader.game = game;
+			reader.mfa = mfa;
+			return reader;
+		}
+	}
 }

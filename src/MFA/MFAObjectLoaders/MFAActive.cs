@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace CTFAK.MFA.MFAObjectLoaders
 {
-    public class MFAActive : MFAAnimationObject
-    {
-    }
+	public class MFAActive : MFAAnimationObject
+	{
+	}
 }
