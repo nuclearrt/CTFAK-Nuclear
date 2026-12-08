@@ -79,6 +79,7 @@ namespace CTFAK.CCN.Chunks.Objects
 							var flag = chunkReader.ReadByte();
 							chunkReader.Skip(2);
 							InkEffectValue = chunkReader.ReadByte();
+							rgbCoeff = Color.White;
 							chunkReader.Skip(3);
 						}
 
