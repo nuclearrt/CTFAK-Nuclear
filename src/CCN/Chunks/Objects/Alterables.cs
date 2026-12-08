@@ -21,7 +21,6 @@ namespace CTFAK.CCN.Chunks.Objects
 				{
 					break;
 				}
-				//Logger.Log($"Reading AltVal {i}: {Items[i]}");
 			}
 			try
 			{
@@ -48,7 +47,6 @@ namespace CTFAK.CCN.Chunks.Objects
 				{
 					break;
 				}
-				//Logger.Log($"Reading AltStr {i}: {Items[i]}");
 			}
 		}
 	}

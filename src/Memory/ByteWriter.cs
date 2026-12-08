@@ -16,8 +16,6 @@ namespace CTFAK.Memory
 		{
 		}
 
-
-
 		public ByteWriter(byte[] data) : base(new MemoryStream(data))
 		{
 		}
@@ -26,23 +24,22 @@ namespace CTFAK.Memory
 		{
 		}
 
-		public void Seek(Int64 offset, SeekOrigin seekOrigin = SeekOrigin.Begin)
+		public void Seek(long offset, SeekOrigin seekOrigin = SeekOrigin.Begin)
 		{
 			BaseStream.Seek(offset, seekOrigin);
 		}
 
-		public void Skip(Int64 count)
+		public void Skip(long count)
 		{
 			BaseStream.Seek(count, SeekOrigin.Current);
 		}
 
-
-		public Int64 Tell()
+		public long Tell()
 		{
 			return BaseStream.Position;
 		}
 
-		public Int64 Size()
+		public long Size()
 		{
 			return BaseStream.Length;
 		}
@@ -65,20 +62,13 @@ namespace CTFAK.Memory
 		public void WriteInt64(long value) => Write(value);
 
 		public void WriteUInt16(ushort value) => Write(value);
-		public void WriteUInt32(UInt32 value) => Write(value);
+		public void WriteUInt32(uint value) => Write(value);
 		public void WriteUInt64(ulong value) => Write(value);
 		public void WriteSingle(float value) => Write(value);
 
 		public void WriteBytes(byte[] value) => Write(value);
 		public void WriteDouble(double value) => Write(value);
 		public void WriteString(string value) => Write(value);
-
-		/*public void WriteUniversal(string value, bool addZero = false)
-{
-	if (Settings.Unicode) WriteUnicode(value, addZero);
-	else WriteAscii(value);
-}*/
-
 
 		public void WriteAscii(string value)
 		{

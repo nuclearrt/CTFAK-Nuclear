@@ -38,96 +38,47 @@ namespace CTFAK.CCN.Chunks.Objects
 
 		public override void Read(ByteReader reader)
 		{
+			var nameOffset = reader.ReadInt32();
+			var movementId = reader.ReadInt32();
+			var newOffset = reader.ReadInt32();
+			DataSize = reader.ReadInt32();
+			reader.Seek(rootPos + newOffset);
 
-			if (Settings.Old)
+			Player = reader.ReadUInt16();
+			Type = reader.ReadUInt16();
+			MovingAtStart = reader.ReadByte();
+			var Moving = reader.ReadByte();
+			reader.Skip(2);
+			DirectionAtStart = reader.ReadInt32();
+			switch (Type)
 			{
-				Player = reader.ReadUInt16();
-				Type = reader.ReadUInt16();
-				MovingAtStart = reader.ReadByte();
-				reader.Skip(3);
-				DirectionAtStart = reader.ReadInt32();
-				if (Type == 5 && Settings.Old)
-				{
-					Type = 0;
-					Loader = null;
-					return;
-				}
+				case 1:
+					Loader = new Mouse();
+					break;
+				case 2:
+					Loader = new RaceMovement();
+					break;
+				case 3:
+					Loader = new EightDirections();
+					break;
+				case 4:
+					Loader = new Ball();
+					break;
+				case 5:
+					Loader = new MovementPath();
+					break;
+				case 9:
+					Loader = new PlatformMovement();
+					break;
+				case 14:
+					Loader = new ExtensionsMovement();
+					break;
 
-				switch (Type)
-				{
-					case 1:
-						Loader = new Mouse();
-						break;
-					case 2:
-						Loader = new RaceMovement();
-						break;
-					case 3:
-						Loader = new EightDirections();
-						break;
-					case 4:
-						Loader = new Ball();
-						break;
-					case 5:
-						Loader = new MovementPath();
-						break;
-					case 9:
-						Loader = new PlatformMovement();
-						break;
-					case 14:
-						Loader = new ExtensionsMovement();
-						break;
-
-
-				}
-
-				if (Loader == null && Type != 0) throw new Exception("Unsupported movement: " + Type);
-				Loader?.Read(reader);
 
 			}
-			else
-			{
-				var nameOffset = reader.ReadInt32();
-				var movementId = reader.ReadInt32();
-				var newOffset = reader.ReadInt32();
-				DataSize = reader.ReadInt32();
-				reader.Seek(rootPos + newOffset);
 
-				Player = reader.ReadUInt16();
-				Type = reader.ReadUInt16();
-				MovingAtStart = reader.ReadByte();
-				var Moving = reader.ReadByte();
-				reader.Skip(2);
-				DirectionAtStart = reader.ReadInt32();
-				switch (Type)
-				{
-					case 1:
-						Loader = new Mouse();
-						break;
-					case 2:
-						Loader = new RaceMovement();
-						break;
-					case 3:
-						Loader = new EightDirections();
-						break;
-					case 4:
-						Loader = new Ball();
-						break;
-					case 5:
-						Loader = new MovementPath();
-						break;
-					case 9:
-						Loader = new PlatformMovement();
-						break;
-					case 14:
-						Loader = new ExtensionsMovement();
-						break;
-
-
-				}
-
-				if (Loader == null && Type != 0) return; //throw new Exception("Unsupported movement: "+Type);
-				Loader?.Read(reader);
-			}
+			if (Loader == null && Type != 0) return; //throw new Exception("Unsupported movement: "+Type);
+			Loader?.Read(reader);
 		}
 	}
 

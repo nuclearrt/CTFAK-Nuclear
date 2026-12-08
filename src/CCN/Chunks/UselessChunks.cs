@@ -1,7 +1,6 @@
 using CTFAK.CCN.Chunks;
 using CTFAK.Memory;
 using CTFAK.Utils;
-using System;
 using System.Collections.Generic;
 using System.Drawing;
 
@@ -63,40 +62,40 @@ namespace CTFAK.Core.CCN.Chunks
 
 	public class ExtendedHeader : ChunkLoader
 	{
-		public BitDict Flags = new BitDict(new string[]
-		{
-						"KeepScreenRatio", "1",
-						"AntiAliasingWhenResizing", "2", "3",
-						"RightToLeftReading", "4",
-						"RightToLeftLayout", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18",
-						"DontOptimizeStrings", "19", "20", "21",
-						"DontIgnoreDestroy",
-						"DisableIME",
-						"ReduceCPUUsage", "22",
-						"PremultipliedAlpha",
-						"OptimizePlaySample"
-		});
+		public BitDict Flags = new(
+		[
+			"KeepScreenRatio", "1",
+			"AntiAliasingWhenResizing", "2", "3",
+			"RightToLeftReading", "4",
+			"RightToLeftLayout", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18",
+			"DontOptimizeStrings", "19", "20", "21",
+			"DontIgnoreDestroy",
+			"DisableIME",
+			"ReduceCPUUsage", "22",
+			"PremultipliedAlpha",
+			"OptimizePlaySample"
+		]);
 
-		public BitDict CompressionFlags = new BitDict(new string[]
-		{
-						"CompressionLevelMax",
-						"CompressSounds",
-						"IncludeExternalFiles",
-						"NoAutoImageFilters",
-						"NoAutoSoundFilters", "1", "2", "3",
-						"DontDisplayBuildWarning",
-						"OptimizeImageSize",
-		});
+		public BitDict CompressionFlags = new(
+		[
+			"CompressionLevelMax",
+			"CompressSounds",
+			"IncludeExternalFiles",
+			"NoAutoImageFilters",
+			"NoAutoSoundFilters", "1", "2", "3",
+			"DontDisplayBuildWarning",
+			"OptimizeImageSize",
+		]);
 
-		public BitDict ViewFlags = new BitDict(new string[]
-		{
-						"1"
-		});
+		public BitDict ViewFlags = new(
+		[
+			"1"
+		]);
 
-		public BitDict NewFlags = new BitDict(new string[]
-		{
-						"1"
-		});
+		public BitDict NewFlags = new(
+		[
+			"1"
+		]);
 
 		public byte BuildType;
 		public int ScreenRatio;

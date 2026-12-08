@@ -6,10 +6,10 @@ using System.IO;
 
 namespace CTFAK.MFA
 {
-	public class MFAChunks : ChunkLoader // This is used for MFA reading/writing
+	public class MFAChunks : ChunkLoader
 	{
 		public byte[] Saved;
-		public List<MFAChunk> Items = new List<MFAChunk>();
+		public List<MFAChunk> Items = [];
 		public bool Log = false;
 
 		public T GetOrCreateChunk<T>() where T : MFAChunkLoader, new()

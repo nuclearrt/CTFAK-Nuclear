@@ -22,7 +22,6 @@ namespace CTFAK.Utils
 		public static bool Unicode;
 		public static bool isMFA;
 		public static GameType gameType;
-		public static bool Old => gameType.HasFlag(GameType.MMF15);
 		public static bool TwoFivePlus => gameType.HasFlag(GameType.TWOFIVEPLUS);
 	}
 }

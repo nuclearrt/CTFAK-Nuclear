@@ -13,10 +13,15 @@ namespace CTFAK.EXE
 
 		public void LoadGame(string gamePath)
 		{
+			CTFAKCore.currentReader = this;
+
 			var reader = new ByteReader(gamePath, System.IO.FileMode.Open);
-			Data = new MFAData();
+
 			Settings.isMFA = true;
+
+			Data = new MFAData();
 			Data.Read(reader);
+
 			Settings.isMFA = false;
 		}
 

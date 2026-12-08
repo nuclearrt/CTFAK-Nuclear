@@ -134,8 +134,7 @@ namespace CTFAK.Core.CCN.Chunks.Banks.ImageBank
 		{
 			Width = bmp.Width;
 			Height = bmp.Height;
-			if (CTFAKCore.parameters.Contains("-noalpha"))
-				Flags["Alpha"] = false;
+
 			GraphicMode = 4;
 
 			var bitmapData = bmp.LockBits(new Rectangle(0, 0,
@@ -143,7 +142,7 @@ namespace CTFAK.Core.CCN.Chunks.Banks.ImageBank
 							bmp.Height),
 					ImageLockMode.ReadOnly,
 					PixelFormat.Format24bppRgb);
-			var copyPad = ImageHelper.GetPadding(Width, 4);
+			var copyPad = ImageTranslator.GetPadding(Width, 4);
 			var length = bitmapData.Height * bitmapData.Stride + copyPad * 4;
 
 			var bytes = new byte[length];
@@ -154,7 +153,7 @@ namespace CTFAK.Core.CCN.Chunks.Banks.ImageBank
 
 			imageData = new byte[Width * Height * 6];
 			var position = 0;
-			var pad = ImageHelper.GetPadding(Width, 3);
+			var pad = ImageTranslator.GetPadding(Width, 3);
 
 			for (var y = 0; y < Height; y++)
 			{
@@ -177,7 +176,7 @@ namespace CTFAK.Core.CCN.Chunks.Banks.ImageBank
 								bmp.Height),
 						ImageLockMode.ReadOnly,
 						PixelFormat.Format32bppArgb);
-				var copyPadAlpha = ImageHelper.GetPadding(Width, 1);
+				var copyPadAlpha = ImageTranslator.GetPadding(Width, 1);
 				var lengthAlpha = bitmapDataAlpha.Height * bitmapDataAlpha.Stride + copyPadAlpha * 4;
 
 				var bytesAlpha = new byte[lengthAlpha];
@@ -186,7 +185,7 @@ namespace CTFAK.Core.CCN.Chunks.Banks.ImageBank
 				Marshal.Copy(bitmapDataAlpha.Scan0, bytesAlpha, 0, lengthAlpha);
 				bmp.UnlockBits(bitmapDataAlpha);
 
-				var aPad = ImageHelper.GetPadding(Width, 1, 4);
+				var aPad = ImageTranslator.GetPadding(Width, 1, 4);
 				var alphaPos = position;
 				for (var y = 0; y < Height; y++)
 				{
@@ -216,18 +215,9 @@ namespace CTFAK.Core.CCN.Chunks.Banks.ImageBank
 
 			if (!IsMFA)
 			{
-				if (Settings.Old)
-				{
-					onepointfiveDecompressedSize = reader.ReadInt32();
-					onepointfiveStart = (int)reader.Tell();
-					newImageData = reader.ReadBytes();
-				}
-				else
-				{
-					var decompressedSize = reader.ReadInt32();
-					var compSize = reader.ReadInt32();
-					newImageData = reader.ReadBytes(compSize);
-				}
+				var decompressedSize = reader.ReadInt32();
+				var compSize = reader.ReadInt32();
+				newImageData = reader.ReadBytes(compSize);
 			}
 
 			var mainRead = new Task(() =>
@@ -284,7 +274,7 @@ namespace CTFAK.Core.CCN.Chunks.Banks.ImageBank
 				newImageData = null;
 			});
 			ImageBank.imageReadingTasks.Add(mainRead);
-			if (!IsMFA && !Settings.Old && !Settings.TwoFivePlus)
+			if (!IsMFA && !Settings.TwoFivePlus)
 				mainRead.Start();
 			else mainRead.RunSynchronously();
 		}

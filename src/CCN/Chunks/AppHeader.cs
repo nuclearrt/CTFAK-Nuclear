@@ -81,7 +81,7 @@ namespace CTFAK.CCN.Chunks
 		public override void Read(ByteReader reader)
 		{
 			var start = reader.Tell();
-			if (!Settings.Old) Size = reader.ReadInt32();
+			Size = reader.ReadInt32();
 			Flags.flag = (uint)reader.ReadInt16();
 			NewFlags.flag = (uint)reader.ReadInt16();
 			GraphicsMode = reader.ReadInt16();
@@ -91,11 +91,9 @@ namespace CTFAK.CCN.Chunks
 			InitialScore = (int)(reader.ReadUInt32() ^ 0xffffffff);
 			InitialLives = (int)(reader.ReadUInt32() ^ 0xffffffff);
 			Controls = new Controls();
-			if (Settings.Old) reader.Skip(56);
-			else Controls.Read(reader);
+			Controls.Read(reader);
 			BorderColor = reader.ReadColor();
 			NumberOfFrames = reader.ReadInt32();
-			if (Settings.Old) return;
 			FrameRate = reader.ReadInt32();
 			WindowsMenuIndex = reader.ReadInt32();
 		}

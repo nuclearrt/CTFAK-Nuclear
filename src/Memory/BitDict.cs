@@ -1,4 +1,3 @@
-using CTFAK.Utils;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -14,6 +13,7 @@ namespace CTFAK.Memory
 			return result == mask;
 		}
 	}
+
 	public class BitDict
 	{
 		public string[] Keys;

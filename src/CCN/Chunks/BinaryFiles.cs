@@ -25,7 +25,7 @@ namespace CTFAK.CCN.Chunks
 
 	public class BinaryFiles : ChunkLoader
 	{
-		public List<BinaryFile> files = new List<BinaryFile>();
+		public List<BinaryFile> files = [];
 		public int count;
 
 		public override void Read(ByteReader reader)
@@ -33,7 +33,7 @@ namespace CTFAK.CCN.Chunks
 			count = reader.ReadInt32();
 			for (int i = 0; i < count; i++)
 			{
-				BinaryFile file = new BinaryFile();
+				BinaryFile file = new();
 				file.Read(reader);
 				files.Add(file);
 			}

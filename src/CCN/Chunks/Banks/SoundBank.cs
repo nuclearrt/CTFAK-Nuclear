@@ -1,6 +1,5 @@
 using CTFAK.CCN.Chunks;
 using CTFAK.Memory;
-using CTFAK.Utils;
 using System.Collections.Generic;
 
 namespace CTFAK.Core.CCN.Chunks.Banks.SoundBank

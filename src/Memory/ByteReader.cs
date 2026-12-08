@@ -12,45 +12,43 @@ namespace CTFAK.Memory
 		public ByteReader(Stream input, Encoding encoding) : base(input, encoding) { }
 		public ByteReader(byte[] data) : base(new MemoryStream(data)) { }
 		public ByteReader(string path, FileMode fileMode) : base(new FileStream(path, fileMode)) { }
-		public void Seek(Int64 offset, SeekOrigin seekOrigin = SeekOrigin.Begin) => BaseStream.Seek(offset, seekOrigin);
-		public void Skip(Int64 count) => BaseStream.Seek(count, SeekOrigin.Current);
-		public Int64 Tell() => BaseStream.Position;
-		public Int64 Size() => BaseStream.Length;
+		public void Seek(long offset, SeekOrigin seekOrigin = SeekOrigin.Begin) => BaseStream.Seek(offset, seekOrigin);
+		public void Skip(long count) => BaseStream.Seek(count, SeekOrigin.Current);
+		public long Tell() => BaseStream.Position;
+		public long Size() => BaseStream.Length;
 		public bool HasMemory(int size) => Size() - Tell() >= size;
 
-
-
-		public UInt16 PeekUInt16()
+		public ushort PeekUInt16()
 		{
-			UInt16 value = ReadUInt16();
+			ushort value = ReadUInt16();
 			Seek(-2, SeekOrigin.Current);
 			return value;
 		}
+
 		public byte PeekByte()
 		{
 			byte value = ReadByte();
 			Seek(-1, SeekOrigin.Current);
 			return value;
 		}
-		public Int16 PeekInt16()
+
+		public short PeekInt16()
 		{
-			Int16 value = ReadInt16();
+			short value = ReadInt16();
 			Seek(-2, SeekOrigin.Current);
 			return value;
 		}
 
-
-		public Int32 PeekInt32()
+		public int PeekInt32()
 		{
-			Int32 value = ReadInt32();
+			int value = ReadInt32();
 			Seek(-4, SeekOrigin.Current);
 			return value;
 		}
 
-
 		public string ReadAscii(int length = -1)
 		{
-			string str = "";
+			string str = string.Empty;
 			if (Tell() >= Size()) return str;
 			if (length >= 0)
 			{
@@ -73,11 +71,9 @@ namespace CTFAK.Memory
 			return str;
 		}
 
-
-
 		public string ReadWideString(int length = -1)
 		{
-			string str = "";
+			string str = string.Empty;
 			if (Tell() >= Size()) return str;
 			if (length >= 0)
 				for (int i = 0; i < length; i++)
@@ -120,6 +116,7 @@ namespace CTFAK.Memory
 			var g = ReadByte();
 			var r = ReadByte();
 			var a = ReadByte();
+
 			return Color.FromArgb(a, r, g, b);
 		}
 

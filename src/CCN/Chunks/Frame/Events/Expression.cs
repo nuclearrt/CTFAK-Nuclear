@@ -12,9 +12,6 @@ namespace CTFAK.MMFParser.EXE.Loaders.Events.Expressions
 		public int ObjectInfo;
 		public int ObjectInfoList;
 		public ChunkLoader Loader;
-		public int Unk1;
-		public ushort Unk2;
-		private int _unk;
 
 		public override void Read(ByteReader reader)
 		{
@@ -46,8 +43,6 @@ namespace CTFAK.MMFParser.EXE.Loaders.Events.Expressions
 			}
 			Loader?.Read(reader);
 
-			// Unk1 = reader.ReadInt32();
-			// Unk2 = reader.ReadUInt16();
 			reader.Seek(currentPosition + size);
 		}
 
@@ -64,6 +59,11 @@ namespace CTFAK.MMFParser.EXE.Loaders.Events.Expressions
 		public override void Read(ByteReader reader)
 		{
 			throw new NotImplementedException();
+		}
+
+		public override string ToString()
+		{
+			return Value?.ToString() ?? "null";
 		}
 	}
 

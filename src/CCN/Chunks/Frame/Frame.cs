@@ -104,35 +104,21 @@ namespace CTFAK.CCN.Chunks.Frame
 				var newChunk = new Chunk();
 				var chunkData = newChunk.Read(reader);
 				var chunkReader = new ByteReader(chunkData);
-				if (CTFAKCore.parameters.Contains("-onlyimages"))
-				{
-					if (newChunk.Id != 13109 && // Name
-							newChunk.Id != 13112)   // Object Instances
-						continue;
-				}
+
 				//Logger.Log("Reading Frame Chunk: " + newChunk.Id);
 				//if (ChunkList.ChunkNames.TryGetValue(newChunk.Id, out string chunkName))
 				//    Logger.Log($"Reading Chunk {newChunk.Id} ({chunkName})");
 				//else
 				//    Logger.Log($"Reading Chunk {newChunk.Id}");
+
 				if (newChunk.Id == 32639) break;
 				switch (newChunk.Id)
 				{
 					case 13108: // Header
-						if (Settings.Old)
-						{
-							width = chunkReader.ReadInt16();
-							height = chunkReader.ReadInt16();
-							background = chunkReader.ReadColor();
-							flags.flag = chunkReader.ReadUInt16();
-						}
-						else
-						{
-							width = chunkReader.ReadInt32();
-							height = chunkReader.ReadInt32();
-							background = chunkReader.ReadColor();
-							flags.flag = chunkReader.ReadUInt32();
-						}
+						width = chunkReader.ReadInt32();
+						height = chunkReader.ReadInt32();
+						background = chunkReader.ReadColor();
+						flags.flag = chunkReader.ReadUInt32();
 						break;
 					case 13109: // Name
 						var frameName = new StringChunk();
@@ -167,8 +153,7 @@ namespace CTFAK.CCN.Chunks.Frame
 						break;
 					case 13117: // Events
 						events = new Events();
-						if (!CTFAKCore.parameters.Contains("-noevnt"))
-							events.Read(chunkReader);
+						events.Read(chunkReader);
 						break;
 					/*case 13118: // Play Header
 	break;

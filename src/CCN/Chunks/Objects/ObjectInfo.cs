@@ -45,13 +45,7 @@ namespace CTFAK.CCN.Chunks.Objects
 				var newChunk = new Chunk();
 				var chunkData = newChunk.Read(reader);
 				var chunkReader = new ByteReader(chunkData);
-				if (CTFAKCore.parameters.Contains("-onlyimages"))
-				{
-					if (newChunk.Id != 17476 && // Header
-							newChunk.Id != 17477 && // Name
-							newChunk.Id != 17478)   // Properties
-						continue;
-				}
+
 				if (newChunk.Id == 32639) break;
 				//Logger.Log("Object Chunk ID " + newChunk.Id);
 				switch (newChunk.Id)
@@ -80,7 +74,7 @@ namespace CTFAK.CCN.Chunks.Objects
 							chunkReader.Skip(3);
 						}
 
-						if (Settings.Old || Settings.gameType == Settings.GameType.MMF2)
+						if (Settings.gameType == Settings.GameType.MMF2)
 						{
 							rgbCoeff = Color.White;
 							blend = 255;

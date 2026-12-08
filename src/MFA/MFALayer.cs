@@ -9,18 +9,17 @@ namespace CTFAK.MFA
 		public float XCoefficient;
 		public float YCoefficient;
 
-		public BitDict Flags = new BitDict(new string[]
-				{
-								"Visible",
-								"Locked",
-								"Obsolete",
-								"HideAtStart",
-								"NoBackground",
-								"WrapHorizontally",
-								"WrapVertically",
-								"PreviousEffect"
-				}
-		);
+		public BitDict Flags = new(
+		[
+			"Visible",
+			"Locked",
+			"Obsolete",
+			"HideAtStart",
+			"NoBackground",
+			"WrapHorizontally",
+			"WrapVertically",
+			"PreviousEffect"
+		]);
 
 		public override void Read(ByteReader reader)
 		{

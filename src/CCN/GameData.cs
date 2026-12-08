@@ -18,9 +18,6 @@ namespace CTFAK.CCN
 {
 	public class GameData
 	{
-		public static event CTFAKCore.SaveHandler OnChunkLoaded;
-		public static event CTFAKCore.SaveHandler OnFrameLoaded;
-
 		public short runtimeVersion;
 		public short runtimeSubversion;
 		public int productVersion;
@@ -81,28 +78,13 @@ namespace CTFAK.CCN
 			if (CTFAKCore.parameters.Contains("-trace_chunks"))
 				Directory.CreateDirectory($"CHUNK_TRACE\\{gameExeName}");
 			int chunkIndex = 0;
-			int frameIndex = 0;
-			List<Task> readingTasks = new List<Task>();
+			List<Task> readingTasks = [];
 			while (true)
 			{
-				OnChunkLoaded?.Invoke(chunkIndex, 0);
 				if (reader.Tell() >= reader.Size()) break;
 				var newChunk = new Chunk();
 				var chunkData = newChunk.Read(reader);
-				if (CTFAKCore.parameters.Contains("-onlyimages"))
-				{
-					if (newChunk.Id != 26214 && // Image Bank
-							newChunk.Id != 13107 && // Frame
-							newChunk.Id != 8745 && // Frame Items
-							newChunk.Id != 8767 && // Frame Items 2
-							newChunk.Id != 8787 && // Frame Items 2.5+
-							newChunk.Id != 8788 && // Frame Item Names 2.5+
-							newChunk.Id != 8790 && // Frame Item Properties 2.5+
-							newChunk.Id != 8763 && // Copyright
-							newChunk.Id != 8750 && // Editor Filename
-							newChunk.Id != 8740)    // App Name
-						continue;
-				}
+
 				//if (newChunk.Id == 32639) break;
 				if (newChunk.Id == 8787) Settings.gameType = Settings.GameType.TWOFIVEPLUS;
 				var chunkReader = new ByteReader(chunkData);
@@ -348,11 +330,8 @@ namespace CTFAK.CCN
 						ttfs.Read(chunkReader);
 						break;
 					case 13107:
-						if (CTFAKCore.parameters.Contains($"-excludeframe({frameIndex++})"))
-							break;
 						var frame = new Frame();
 						frame.Read(chunkReader);
-						OnFrameLoaded?.Invoke(Frames.Count, header.NumberOfFrames);
 						if (frame.flags.GetFlag("DontInclude"))
 							break;
 						Frames.Add(frame);

@@ -136,7 +136,6 @@ namespace CTFAK.CCN.Chunks.Frame
 				{
 					if (item.Items.Count > 0)
 					{
-						bool isNormal;
 						foreach (var param in item.Items)
 						{
 							if (param.Loader is MultipleVariables multivar)

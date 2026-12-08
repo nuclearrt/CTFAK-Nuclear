@@ -8,13 +8,12 @@ namespace CTFAK.CCN.Chunks.Banks
 	{
 		public bool Compressed;
 		public bool Debug;
-		public List<FontItem> Items = new List<FontItem>();
+		public List<FontItem> Items = [];
 
 		public string bankHash = "";
 
 		public override void Read(ByteReader reader)
 		{
-			if ((Settings.Old || false) && !Settings.isMFA) return;//TODO FIX FIX FIX
 			var count = reader.ReadInt32();
 			int offset = 0;
 			if (Settings.Build > 284 && !Debug) offset = -1;

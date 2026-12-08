@@ -1,20 +1,16 @@
 using CTFAK.CCN.Chunks;
 using CTFAK.Memory;
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace CTFAK.MFA
 {
 	public class MFAControls : ChunkLoader
 	{
-		public List<MFAPlayerControl> Items = new List<MFAPlayerControl>();
+		public List<MFAPlayerControl> Items = [];
 
 		public override void Read(ByteReader reader)
 		{
-			Items = new List<MFAPlayerControl>();
+			Items = [];
 			var count = reader.ReadInt32();
 			for (int i = 0; i < count; i++)
 			{

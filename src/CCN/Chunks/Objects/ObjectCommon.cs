@@ -159,24 +159,9 @@ namespace CTFAK.CCN.Chunks.Objects
 
 			if (_movementsOffset > 0)
 			{
-				if (Settings.Old)
-				{
-					reader.Seek(currentPosition + _movementsOffset);
-					Movements = new Movements();
-					var newMovement = new Movement();
-					newMovement.Read(reader);
-					Movements.Items.Add(newMovement);
-				}
-				else
-				{
-					reader.Seek(currentPosition + _movementsOffset);
-
-					Movements = new Movements();
-					Movements.Read(reader);
-				}
-
-
-
+				reader.Seek(currentPosition + _movementsOffset);
+				Movements = new Movements();
+				Movements.Read(reader);
 			}
 
 			if (_systemObjectOffset > 0)

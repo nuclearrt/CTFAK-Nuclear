@@ -138,7 +138,6 @@ namespace CTFAK.MFA
 		public string BuildPath = "";
 		public string CommandLine;
 		public string Aboutbox;
-		public uint MenuSize;
 		public AppMenu Menu;
 		private int windowMenuIndex;
 		public Dictionary<Int32, Int32> menuImages;
@@ -160,12 +159,14 @@ namespace CTFAK.MFA
 			MfaSubversion = reader.ReadInt16();
 			Product = reader.ReadInt32();
 			BuildVersion = reader.ReadInt32();
-			//reader.ReadInt32();//unknown
+
 			Settings.Build = BuildVersion;
+
 			LangId = reader.ReadInt32();
 			Name = reader.AutoReadUnicode();
 			Description = reader.AutoReadUnicode();
 			Path = reader.AutoReadUnicode();
+
 			var stampLen = reader.ReadInt32();
 			Stamp = reader.ReadBytes(stampLen);
 
@@ -190,16 +191,18 @@ namespace CTFAK.MFA
 			Logger.Log("Reading Images");
 			if (reader.ReadAscii(4) != "AGMI") throw new Exception("Invalid Image Bank");
 			Images.Read(reader);
+
 			var nam = reader.AutoReadUnicode();
 			Debug.Assert(Name == nam);
 
 			Author = reader.AutoReadUnicode();
 			var desc = reader.AutoReadUnicode();
 			Debug.Assert(Description == desc);
-			//Helper.CheckPattern(, Description);
+
 			Copyright = reader.AutoReadUnicode();
 			Company = reader.AutoReadUnicode();
 			Version = reader.AutoReadUnicode();
+
 			WindowX = reader.ReadInt32();
 			WindowY = reader.ReadInt32();
 			BorderColor = reader.ReadColor();
@@ -208,7 +211,6 @@ namespace CTFAK.MFA
 
 			HelpFile = reader.AutoReadUnicode();
 			unknown_string = reader.AutoReadUnicode();
-
 
 			InitialScore = reader.ReadInt32();
 			InitialLifes = reader.ReadInt32();
@@ -226,18 +228,11 @@ namespace CTFAK.MFA
 			Controls = new MFAControls();
 			Controls.Read(reader);
 
-			MenuSize = reader.ReadUInt32();
-			var currentPosition = reader.Tell();
-			try
-			{
-				Menu = new AppMenu();
-				Menu.Read(reader);
-			}
-			catch { }
-			reader.Seek(MenuSize + currentPosition);
+			// Skip menu data
+			reader.Skip(reader.ReadUInt32());
 
 			windowMenuIndex = reader.ReadInt32();
-			menuImages = new Dictionary<Int32, Int32>();
+			menuImages = [];
 			int miCount = reader.ReadInt32();
 			for (int i = 0; i < miCount; i++)
 			{
@@ -251,7 +246,6 @@ namespace CTFAK.MFA
 			GlobalStrings = new MFAValueList();
 			GlobalStrings.Read(reader);
 
-			Logger.Log("Reading Global Events");
 			GlobalEvents = new MFAEvents();
 			GlobalEvents.Read(reader);
 
@@ -265,7 +259,7 @@ namespace CTFAK.MFA
 			}
 
 			QualCount = reader.ReadInt32();
-			CustomQuals = new List<Tuple<string, int>>();
+			CustomQuals = [];
 			for (int i = 0; i < QualCount; i++) //qualifiers
 			{
 				var name = reader.AutoReadUnicode();
@@ -274,7 +268,7 @@ namespace CTFAK.MFA
 			}
 
 			var extCount = reader.ReadInt32();
-			Extensions = new List<Tuple<int, string, string, int, string>>();
+			Extensions = [];
 			for (int i = 0; i < extCount; i++) //extensions
 			{
 				var handle = reader.ReadInt32();
@@ -291,17 +285,16 @@ namespace CTFAK.MFA
 			{
 				reader.ReadInt16();
 			}
-			//
-			List<int> frameOffsets = new List<int>();
+
+			List<int> frameOffsets = [];
 			var offCount = reader.ReadInt32();
 			for (int i = 0; i < offCount; i++)
 			{
 				frameOffsets.Add(reader.ReadInt32());
 			}
 
-
 			var nextOffset = reader.ReadInt32();
-			Frames = new List<MFAFrame>();
+			Frames = [];
 			foreach (var item in frameOffsets)
 			{
 				reader.Seek(item);
