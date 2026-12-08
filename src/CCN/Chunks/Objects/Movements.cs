@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
 using CTFAK.Memory;
 using CTFAK.Utils;
 
@@ -8,7 +7,7 @@ namespace CTFAK.CCN.Chunks.Objects
 {
 	public class Movements : ChunkLoader
 	{
-		public List<Movement> Items = new List<Movement>();
+		public List<Movement> Items = [];
 
 		public override void Read(ByteReader reader)
 		{

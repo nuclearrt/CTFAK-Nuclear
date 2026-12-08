@@ -4,9 +4,6 @@ using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace CTFAK.CCN.Chunks.Objects
 {
@@ -119,7 +116,7 @@ namespace CTFAK.CCN.Chunks.Objects
 						}
 						catch (Exception ex)
 						{
-							Logger.Log("Error reading shader data for object " + name + ": " + ex.StackTrace, true, ConsoleColor.Red);
+							Logger.Log("Error reading shader data for object " + name + ": " + ex.StackTrace, LogLevel.Error);
 							shaderData.hasShader = false;
 						}
 						break;

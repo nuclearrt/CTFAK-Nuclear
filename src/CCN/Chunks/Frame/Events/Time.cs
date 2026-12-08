@@ -1,6 +1,4 @@
-using System;
 using CTFAK.Memory;
-using CTFAK.Utils;
 
 namespace CTFAK.MMFParser.EXE.Loaders.Events.Parameters
 {
@@ -16,11 +14,6 @@ namespace CTFAK.MMFParser.EXE.Loaders.Events.Parameters
 			Loops = reader.ReadInt32();
 			Comparsion = reader.ReadInt16();
 
-		}
-
-		public override string ToString()
-		{
-			return $"Time time: {Timer} loops: {Loops}";
 		}
 	}
 }

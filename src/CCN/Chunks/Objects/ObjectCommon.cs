@@ -1,16 +1,7 @@
 using CTFAK.Core.CCN.Chunks.Objects;
 using CTFAK.Memory;
 using CTFAK.Utils;
-using System;
-using System.Collections.Generic;
-using System.Diagnostics.CodeAnalysis;
 using System.Drawing;
-using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Markup;
-using static CTFAK.CCN.Constants;
 
 namespace CTFAK.CCN.Chunks.Objects
 {
@@ -41,59 +32,56 @@ namespace CTFAK.CCN.Chunks.Objects
 
 		public Animations Animations;
 
-		public BitDict Preferences = new BitDict(new string[]
-				{
-								"Backsave",
-								"ScrollingIndependant",
-								"QuickDisplay",
-								"Sleep",
-								"LoadOnCall",
-								"Global",
-								"BackEffects",
-								"Kill",
-								"InkEffects",
-								"Transitions",
-								"FineCollisions",
-								"AppletProblems"
-				}
-		);
+		public BitDict Preferences = new(
+		[
+			"Backsave",
+			"ScrollingIndependant",
+			"QuickDisplay",
+			"Sleep",
+			"LoadOnCall",
+			"Global",
+			"BackEffects",
+			"Kill",
+			"InkEffects",
+			"Transitions",
+			"FineCollisions",
+			"AppletProblems"
+		]);
 
-		public BitDict Flags = new BitDict(new string[]
-				{
-								"DisplayInFront",
-								"Background",
-								"Backsave",
-								"RunBeforeFadeIn",
-								"Movements",
-								"Animations",
-								"TabStop",
-								"WindowProc",
-								"Values",
-								"Sprites",
-								"InternalBacksave",
-								"ScrollingIndependant",
-								"QuickDisplay",
-								"NeverKill",
-								"NeverSleep",
-								"ManualSleep",
-								"Text",
-								"DoNotCreateAtStart",
-								"FakeSprite",
-								"FakeCollisions"
-				}
-		);
+		public BitDict Flags = new(
+		[
+			"DisplayInFront",
+			"Background",
+			"Backsave",
+			"RunBeforeFadeIn",
+			"Movements",
+			"Animations",
+			"TabStop",
+			"WindowProc",
+			"Values",
+			"Sprites",
+			"InternalBacksave",
+			"ScrollingIndependant",
+			"QuickDisplay",
+			"NeverKill",
+			"NeverSleep",
+			"ManualSleep",
+			"Text",
+			"DoNotCreateAtStart",
+			"FakeSprite",
+			"FakeCollisions"
+		]);
 
-		public BitDict NewFlags = new BitDict(new string[]
-				{
-								"DoNotSaveBackground",
-								"SolidBackground",
-								"CollisionBox",
-								"VisibleAtStart",
-								"ObstacleSolid",
-								"ObstaclePlatform",
-								"AutomaticRotation"
-				}
-		);
+		public BitDict NewFlags = new(
+		[
+			"DoNotSaveBackground",
+			"SolidBackground",
+			"CollisionBox",
+			"VisibleAtStart",
+			"ObstacleSolid",
+			"ObstaclePlatform",
+			"AutomaticRotation"
+		]);
 
 		public Color BackColor;
 		public ObjectInfo Parent;
@@ -109,7 +97,6 @@ namespace CTFAK.CCN.Chunks.Objects
 		public Text Text;
 		public Counter Counter;
 		public short[] _qualifiers = new short[8];
-		public static int what = 0;
 
 		public ObjectCommon(ObjectInfo parent) { this.Parent = parent; }
 		public override void Read(ByteReader reader)

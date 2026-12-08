@@ -1,8 +1,3 @@
-using System.Collections.Generic;
-using System.Drawing;
-using System.Runtime.CompilerServices;
-using CTFAK.CCN;
-using CTFAK.Core.MFA;
 using CTFAK.FileReaders;
 using CTFAK.Memory;
 using CTFAK.MFA;
@@ -13,48 +8,21 @@ namespace CTFAK.EXE
 	public class MFAFileReader : IFileReader
 	{
 		public string Name => "MFA";
-		public GameData game;
-		public MFAData mfa;
-		public GameData getGameData()
-		{
-			return game;
-		}
 
-		public MFAData getMfaData()
-		{
-			return mfa;
-		}
-
-		public int ReadHeader(ByteReader reader)
-		{
-			throw new System.NotImplementedException();
-		}
+		public MFAData Data;
 
 		public void LoadGame(string gamePath)
 		{
 			var reader = new ByteReader(gamePath, System.IO.FileMode.Open);
-			mfa = new MFAData();
+			Data = new MFAData();
 			Settings.isMFA = true;
-			mfa.Read(reader);
+			Data.Read(reader);
 			Settings.isMFA = false;
-		}
-
-		public Dictionary<int, Bitmap> getIcons()
-		{
-			return new Dictionary<int, Bitmap>();
 		}
 
 		public void PatchMethods()
 		{
 			Settings.gameType = Settings.GameType.NORMAL;
-		}
-
-		public IFileReader Copy()
-		{
-			MFAFileReader reader = new MFAFileReader();
-			reader.game = game;
-			reader.mfa = mfa;
-			return reader;
 		}
 	}
 }

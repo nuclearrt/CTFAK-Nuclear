@@ -2,7 +2,6 @@ using CTFAK.Memory;
 using CTFAK.Utils;
 using System.Collections.Generic;
 
-
 namespace CTFAK.CCN.Chunks.Banks
 {
 	public class FontBank : ChunkLoader
@@ -15,7 +14,7 @@ namespace CTFAK.CCN.Chunks.Banks
 
 		public override void Read(ByteReader reader)
 		{
-			if ((Settings.Old || Settings.Fusion3Seed) && !Settings.isMFA) return;//TODO FIX FIX FIX
+			if ((Settings.Old || false) && !Settings.isMFA) return;//TODO FIX FIX FIX
 			var count = reader.ReadInt32();
 			int offset = 0;
 			if (Settings.Build > 284 && !Debug) offset = -1;

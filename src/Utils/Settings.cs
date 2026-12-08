@@ -1,8 +1,4 @@
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace CTFAK.Utils
 {
@@ -25,7 +21,6 @@ namespace CTFAK.Utils
 		public static byte BuildType;
 		public static bool Unicode;
 		public static bool isMFA;
-		public static bool Fusion3Seed;
 		public static GameType gameType;
 		public static bool Old => gameType.HasFlag(GameType.MMF15);
 		public static bool TwoFivePlus => gameType.HasFlag(GameType.TWOFIVEPLUS);

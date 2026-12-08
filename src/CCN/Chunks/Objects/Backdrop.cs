@@ -1,4 +1,3 @@
-using System;
 using System.Drawing;
 using CTFAK.Memory;
 using CTFAK.Utils;

@@ -1,9 +1,7 @@
 using System;
-using System.IO;
 using CTFAK.CCN;
 using CTFAK.CCN.Chunks;
 using CTFAK.Memory;
-using CTFAK.Utils;
 
 namespace CTFAK.MMFParser.EXE.Loaders.Events.Expressions
 {
@@ -66,11 +64,6 @@ namespace CTFAK.MMFParser.EXE.Loaders.Events.Expressions
 		public override void Read(ByteReader reader)
 		{
 			throw new NotImplementedException();
-		}
-
-		public override string ToString()
-		{
-			return Value?.ToString() ?? "null";
 		}
 	}
 

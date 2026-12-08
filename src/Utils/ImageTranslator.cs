@@ -1,10 +1,7 @@
-using System.Drawing.Imaging;
 using System.Drawing;
-using System.Runtime.InteropServices;
 using System;
-using CTFAK.Core.CCN.Chunks.Banks.ImageBank;
 using System.IO;
-using CTFAK.Utils;
+using CTFAK.Core.CCN.Chunks.Banks.ImageBank;
 
 namespace CTFAK.Core.Utils
 {
@@ -343,7 +340,7 @@ namespace CTFAK.Core.Utils
 			img.FromBitmap((Bitmap)Bitmap.FromStream(new MemoryStream(imageData)));
 			return Normal24BitMaskedToRGBA(img.imageData, width, height, true, Color.Black);
 		}
-		public static byte[] TwoFivePlusToRGBA(byte[] imageData, int width, int height, bool alpha, Color transparent, bool RGBA, bool flipRGB = false)
+		public static byte[] TwoFivePlusToRGBA(byte[] imageData, int width, int height, bool alpha, Color transparent, bool RGBA)
 		{
 			//Logger.Log("TwoFivePlusToRGBA, Image Data Size: " + imageData.Length + ", Size: " + width + "x" + height + ", Alpha: " + alpha + ", Transparent Color: " + transparent + ", RGBA: " + RGBA + ", Flip RGB: " + flipRGB);
 			byte[] colorArray = new byte[width * height * 4];
@@ -355,19 +352,11 @@ namespace CTFAK.Core.Utils
 				for (int x = 0; x < width; x++)
 				{
 					int newPos = (y * stride) + (x * 4);
-					if (flipRGB)
-					{
-						colorArray[newPos + 0] = imageData[position + 2];
-						colorArray[newPos + 1] = imageData[position + 1];
-						colorArray[newPos + 2] = imageData[position + 0];
-					}
-					else
-					{
-						colorArray[newPos + 0] = imageData[position + 0];
-						colorArray[newPos + 1] = imageData[position + 1];
-						colorArray[newPos + 2] = imageData[position + 2];
-					}
+					colorArray[newPos + 0] = imageData[position + 0];
+					colorArray[newPos + 1] = imageData[position + 1];
+					colorArray[newPos + 2] = imageData[position + 2];
 					colorArray[newPos + 3] = 255;
+
 					if (alpha || RGBA)
 					{
 						colorArray[(y * stride) + (x * 4) + 3] = imageData[position + 3];

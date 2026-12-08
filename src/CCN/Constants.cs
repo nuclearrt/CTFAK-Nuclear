@@ -19,6 +19,7 @@ namespace CTFAK.CCN
 			Float = 2,
 			Double = 2
 		}
+
 		public enum ObjectType
 		{
 			Player = -7,
@@ -39,7 +40,6 @@ namespace CTFAK.CCN
 			Rtf = 8,
 			SubApplication = 9,
 			Extension = 32,
-
 		}
 	}
 }

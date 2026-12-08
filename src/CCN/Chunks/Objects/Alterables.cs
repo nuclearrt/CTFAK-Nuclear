@@ -1,15 +1,12 @@
-using System;
 using System.Collections.Generic;
-using CTFAK.CCN.Chunks;
 using CTFAK.Memory;
-using CTFAK.Utils;
 
 namespace CTFAK.CCN.Chunks.Objects
 {
 	public class AlterableValues : ChunkLoader
 	{
-		public List<int> Items = new List<int>();
-		public BitDict Flags = new BitDict(new string[] { });
+		public List<int> Items = [];
+		public BitDict Flags = new([]);
 
 		public override void Read(ByteReader reader)
 		{
@@ -36,7 +33,7 @@ namespace CTFAK.CCN.Chunks.Objects
 
 	public class AlterableStrings : ChunkLoader
 	{
-		public List<string> Items = new List<string>();
+		public List<string> Items = [];
 
 		public override void Read(ByteReader reader)
 		{

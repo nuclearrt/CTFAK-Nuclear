@@ -1,19 +1,12 @@
 using System;
-using System.Diagnostics;
 using System.IO;
 
 namespace CTFAK.Utils
 {
 	public static class Logger
 	{
-		public delegate void EventLogger(string log, ConsoleColor color);
+		public delegate void EventLogger(string log, LogLevel level);
 		public static event EventLogger OnLogged;
-
-		private static Action<string>? UILogAction = null;
-		public static void SetUILogAction(Action<string>? logAction)
-		{
-			UILogAction = logAction;
-		}
 
 		static StreamWriter _writer;
 		static Logger()
@@ -23,24 +16,17 @@ namespace CTFAK.Utils
 			_writer.AutoFlush = true;
 		}
 
-		public static void Log(object text, bool logToScreen = true, ConsoleColor color = ConsoleColor.White)
+		public static void Log(string text, LogLevel level = LogLevel.Info)
 		{
-			Log(text.ToString(), logToScreen, color);
-
+			OnLogged?.Invoke(text, level);
+			_writer.WriteLine($"[{DateTime.Now:HH:mm:ss}] [{level}] {text}");
 		}
-		public static void LogWarning(object text)
-		{
-			Log(text.ToString(), true, ConsoleColor.Yellow);
+	}
 
-		}
-		public static void Log(string text, bool logToScreen = true, ConsoleColor color = ConsoleColor.White)
-		{
-			if (UILogAction != null)
-			{
-				UILogAction(text);
-			}
-
-			_writer.WriteLine(text);
-		}
+	public enum LogLevel
+	{
+		Info,
+		Warning,
+		Error
 	}
 }

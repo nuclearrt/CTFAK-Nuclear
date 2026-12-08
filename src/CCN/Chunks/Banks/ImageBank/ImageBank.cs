@@ -1,10 +1,8 @@
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using CTFAK.CCN.Chunks;
 using CTFAK.Memory;
 using CTFAK.Utils;
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Threading.Tasks;
 using static CTFAK.CTFAKCore;
 
 namespace CTFAK.Core.CCN.Chunks.Banks.ImageBank

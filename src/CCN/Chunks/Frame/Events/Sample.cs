@@ -1,6 +1,4 @@
-using CTFAK.Core.CCN.Chunks.Banks.SoundBank;
 using CTFAK.Memory;
-using CTFAK.Utils;
 
 namespace CTFAK.MMFParser.EXE.Loaders.Events.Parameters
 {
@@ -14,11 +12,6 @@ namespace CTFAK.MMFParser.EXE.Loaders.Events.Parameters
 		{
 			Handle = reader.ReadInt16();
 			Flags = reader.ReadUInt16();
-		}
-
-		public override string ToString()
-		{
-			return $"Sample '{Name}' handle: {Handle}";
 		}
 	}
 }

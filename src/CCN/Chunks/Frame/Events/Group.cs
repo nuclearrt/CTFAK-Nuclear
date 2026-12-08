@@ -1,5 +1,4 @@
 using System;
-using System.Runtime.InteropServices;
 using CTFAK.Memory;
 using CTFAK.Utils;
 
@@ -8,11 +7,11 @@ namespace CTFAK.MMFParser.EXE.Loaders.Events.Parameters
 	public class Group : ParameterCommon
 	{
 		public long Offset;
-		public BitDict Flags = new BitDict(new string[]
-		{
+		public BitDict Flags = new(
+		[
 			"InactiveOnStart",
 			"Closed"
-		});
+		]);
 		public ushort Id;
 		public string Name;
 		public int Password;

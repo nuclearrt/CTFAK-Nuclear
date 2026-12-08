@@ -115,11 +115,11 @@ namespace CTFAK.Core.CCN.Chunks.Banks.ImageBank
 							colorArray = ImageTranslator.Normal16BitToRGBA(imageData, Width, Height, Flags["Alpha"], Transparent);
 							break;
 						case 8:
-							colorArray = ImageTranslator.TwoFivePlusToRGBA(imageData, Width, Height, Flags["Alpha"], Transparent, Flags["RGBA"], Settings.Fusion3Seed);
+							colorArray = ImageTranslator.TwoFivePlusToRGBA(imageData, Width, Height, Flags["Alpha"], Transparent, Flags["RGBA"]);
 							break;
 					}
 					if (colorArray == null)
-						Logger.LogWarning("colorArray is null for image mode " + GraphicMode);
+						Logger.Log("colorArray is null for image mode " + GraphicMode, LogLevel.Warning);
 					Marshal.Copy(colorArray, 0, bmpData.Scan0, colorArray.Length);
 
 					realBitmap.UnlockBits(bmpData);

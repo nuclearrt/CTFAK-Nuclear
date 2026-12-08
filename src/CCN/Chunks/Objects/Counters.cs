@@ -1,7 +1,5 @@
-using System;
 using System.Collections.Generic;
 using CTFAK.Memory;
-using CTFAK.Utils;
 
 namespace CTFAK.CCN.Chunks.Objects
 {
@@ -31,7 +29,7 @@ namespace CTFAK.CCN.Chunks.Objects
 		int _floatDecimalsMask = 0xF000;
 		int _floatDecimalsShift = 12;
 		int _floatPad = 0x0800;
-		public List<int> Frames = new List<int>();
+		public List<int> Frames = [];
 		public uint Width;
 		public uint Height;
 		public int IntegerDigits;

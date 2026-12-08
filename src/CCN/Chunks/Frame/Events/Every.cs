@@ -1,5 +1,4 @@
 using CTFAK.Memory;
-using CTFAK.Utils;
 
 namespace CTFAK.MMFParser.EXE.Loaders.Events.Parameters
 {
@@ -12,12 +11,6 @@ namespace CTFAK.MMFParser.EXE.Loaders.Events.Parameters
 		{
 			Delay = reader.ReadInt32();
 			Compteur = reader.ReadInt32();
-
-		}
-
-		public override string ToString()
-		{
-			return $"Every {Delay / 1000} sec";
 		}
 	}
 }

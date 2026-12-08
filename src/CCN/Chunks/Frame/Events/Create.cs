@@ -1,5 +1,4 @@
 using CTFAK.Memory;
-using CTFAK.Utils;
 
 namespace CTFAK.MMFParser.EXE.Loaders.Events.Parameters
 {
@@ -15,12 +14,6 @@ namespace CTFAK.MMFParser.EXE.Loaders.Events.Parameters
 			Position.Read(reader);
 			ObjectInstances = reader.ReadUInt16();
 			ObjectInfo = reader.ReadUInt16();
-			// Reader.Skip(4);
-		}
-
-		public override string ToString()
-		{
-			return $"Create obj instance:{ObjectInstances} info:{ObjectInfo} pos:({Position.ToString()})";
 		}
 	}
 }

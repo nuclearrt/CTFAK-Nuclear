@@ -137,7 +137,7 @@ namespace CTFAK.Core.CCN.Chunks
 					Settings.gameType = Settings.GameType.IOS;
 					break;
 				default:
-					Logger.LogWarning("Unknown Build Type: " + BuildType);
+					Logger.Log("Unknown Build Type: " + BuildType, LogLevel.Warning);
 					break;
 			}
 			reader.Skip(3);

@@ -61,9 +61,6 @@ namespace CTFAK.Utils
 						g = (byte)(g << 4);
 						b = (byte)(b << 4);
 						a = (byte)(a << 4);
-						//r done
-						//g partially done
-
 
 						colorArray[y * stride + x * 4 + 2] = r;
 						colorArray[y * stride + x * 4 + 1] = g;
@@ -94,9 +91,6 @@ namespace CTFAK.Utils
 						g = (byte)(g << 3);
 						b = (byte)(b << 3);
 						a = (byte)(a << 4);
-						//r done
-						//g partially done
-
 
 						colorArray[y * stride + x * 4 + 2] = r;
 						colorArray[y * stride + x * 4 + 1] = g;
@@ -156,9 +150,6 @@ else if (height * width * 3 + height == imageData.Length)
 						r = (byte)(r << 3);
 						g = (byte)(g << 2);
 						b = (byte)(b << 3);
-						//r done
-						//g partially done
-
 
 						colorArray[y * stride + x * 4 + 2] = r;
 						colorArray[y * stride + x * 4 + 1] = g;

@@ -1,10 +1,6 @@
 using CTFAK.Memory;
-using System;
 using System.Collections.Generic;
 using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using CTFAK.Utils;
 
 namespace CTFAK.CCN.Chunks
@@ -111,7 +107,7 @@ namespace CTFAK.CCN.Chunks
 
 		public override void Read(ByteReader reader)
 		{
-			Items = new List<PlayerControl>();
+			Items = [];
 			for (int i = 0; i < 4; i++)
 			{
 				var item = new PlayerControl(reader);

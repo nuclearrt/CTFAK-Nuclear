@@ -1,6 +1,5 @@
 using CTFAK.CCN.Chunks;
 using CTFAK.Memory;
-using CTFAK.MFA;
 
 namespace CTFAK.Core.CCN.Chunks.Objects
 {
@@ -20,7 +19,6 @@ namespace CTFAK.Core.CCN.Chunks.Objects
 			odVersion = reader.ReadInt16();
 			odNStartFrame = reader.ReadInt16();
 			odOptions = reader.ReadInt32();
-			//odName = reader.ReadYuniversal();
 		}
 	}
 }

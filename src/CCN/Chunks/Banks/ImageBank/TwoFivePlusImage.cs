@@ -12,32 +12,6 @@ namespace CTFAK.Core.CCN.Chunks.Banks.ImageBank
 	{
 		public override void Read(ByteReader reader)
 		{
-			if (Settings.Fusion3Seed)
-			{
-				var seek = reader.Tell();
-				bool a1 = false;
-				bool a2 = false;
-				while (true)
-				{
-					var newseek = reader.Tell();
-					if (reader.ReadByte() != 255 || a2)
-						if (reader.ReadInt32() == -1)
-							if (reader.ReadByte() != 255 || a1)
-							{
-								reader.Seek(reader.Tell() - 9);
-								break;
-							}
-					if (newseek > seek + 20)
-					{
-						if (a1) a2 = true;
-						else a1 = true;
-						reader.Seek(seek);
-					}
-					else
-						reader.Seek(newseek + 1);
-				}
-			}
-
 			Handle = reader.ReadInt32() - 1;
 			Checksum = reader.ReadInt32();
 			references = reader.ReadInt32();

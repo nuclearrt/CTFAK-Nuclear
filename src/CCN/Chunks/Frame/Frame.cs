@@ -1,4 +1,5 @@
 using CTFAK.CCN.Chunks.Objects;
+using CTFAK.EXE;
 using CTFAK.Memory;
 using CTFAK.Utils;
 using System.Collections.Generic;
@@ -30,6 +31,7 @@ namespace CTFAK.CCN.Chunks.Frame
 			parentHandle = reader.ReadInt16();
 		}
 	}
+
 	public class VirtualRect : ChunkLoader
 	{
 		public int left;
@@ -45,6 +47,7 @@ namespace CTFAK.CCN.Chunks.Frame
 			bottom = reader.ReadInt32();
 		}
 	}
+
 	public class Frame : ChunkLoader
 	{
 		public string name;
@@ -52,7 +55,8 @@ namespace CTFAK.CCN.Chunks.Frame
 		public int height;
 		public Color background;
 		public Events events;
-		public BitDict flags = new BitDict(
+
+		public BitDict flags = new(
 		[
 			"DisplayTitle",
 			"GrabDesktop",
@@ -75,6 +79,7 @@ namespace CTFAK.CCN.Chunks.Frame
 			"DontInclude",
 			"DontEraseBG"
 		]);
+
 		public List<ObjectInstance> objects = new();
 		public Layers layers;
 		public List<Color> palette;
@@ -248,7 +253,7 @@ case 13120: // Additional Items Instances
 						if (InkEffect == -1 || Effect <= 0)
 							continue;
 						shaderData.hasShader = true;
-						var FrmShdr = CTFAKCore.currentReader.getGameData().shaders.ShaderList[InkEffect];
+						var FrmShdr = (CTFAKCore.currentReader as CCNFileReader).Data.shaders.ShaderList[InkEffect];
 						shaderData.name = FrmShdr.Name;
 						if (CTFAKCore.parameters.Contains("-chunk_info"))
 							Logger.Log("Shader Name: " + FrmShdr.Name);
@@ -322,24 +327,23 @@ case 13132: // Unknown
 	public class Layer : ChunkLoader
 	{
 		public string Name;
-		public BitDict Flags = new BitDict(new string[]
-		{
-						"XCoefficient",
-						"YCoefficient",
-						"DoNotSaveBackground",
-						"",
-						"Visible",
-						"WrapHorizontally",
-						"WrapVertically",
-						"SameEffectAsPreviousLayer",
-						"", "", "",
-						"", "", "", "", "",
-						"Redraw",
-						"ToHide",
-						"ToShow"
-		}
+		public BitDict Flags = new(
+		[
+			"XCoefficient",
+			"YCoefficient",
+			"DoNotSaveBackground",
+			"",
+			"Visible",
+			"WrapHorizontally",
+			"WrapVertically",
+			"SameEffectAsPreviousLayer",
+			"", "", "",
+			"", "", "", "", "",
+			"Redraw",
+			"ToHide",
+			"ToShow"
+		]);
 
-		);
 		public float XCoeff;
 		public float YCoeff;
 		public int NumberOfBackgrounds;
@@ -359,7 +363,6 @@ case 13132: // Unknown
 			YCoeff = reader.ReadSingle();
 			NumberOfBackgrounds = reader.ReadInt32();
 			BackgroudIndex = reader.ReadInt32();
-			if (Settings.Fusion3Seed) reader.Skip(6);
 			Name = reader.ReadYuniversal();
 		}
 	}

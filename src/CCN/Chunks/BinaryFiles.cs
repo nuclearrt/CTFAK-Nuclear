@@ -1,7 +1,5 @@
 using System.Collections.Generic;
-using System.IO;
 using CTFAK.Memory;
-using CTFAK.MFA;
 using CTFAK.Utils;
 
 namespace CTFAK.CCN.Chunks

@@ -5,14 +5,14 @@ namespace CTFAK.CCN.Chunks
 {
 	public class GlobalValues : ChunkLoader
 	{
-		public List<object> Items = new List<object>();
+		public List<object> Items = [];
 
 		public override void Read(ByteReader reader)
 		{
 			try
 			{
 				var count = reader.ReadInt16();
-				List<ByteReader> tempReaders = new List<ByteReader>();
+				List<ByteReader> tempReaders = [];
 				for (int i = 0; i < count; i++)
 				{
 					tempReaders.Add(new ByteReader(reader.ReadBytes(4)));
@@ -37,7 +37,7 @@ namespace CTFAK.CCN.Chunks
 
 	public class GlobalStrings : ChunkLoader
 	{
-		public List<string> Items = new List<string>();
+		public List<string> Items = [];
 
 		public override void Read(ByteReader reader)
 		{

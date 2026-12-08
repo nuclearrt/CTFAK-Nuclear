@@ -1,13 +1,11 @@
 using System.Collections.Generic;
-using System.IO;
 using CTFAK.Memory;
-using CTFAK.Utils;
 
 namespace CTFAK.CCN.Chunks.Objects
 {
 	public class Animations : ChunkLoader
 	{
-		public Dictionary<int, Animation> AnimationDict = new Dictionary<int, Animation>();
+		public Dictionary<int, Animation> AnimationDict = [];
 
 		public override void Read(ByteReader reader)
 		{
@@ -20,7 +18,9 @@ namespace CTFAK.CCN.Chunks.Objects
 			{
 				offsets.Add(reader.ReadInt16());
 			}
-			AnimationDict = new Dictionary<int, Animation>();
+
+			AnimationDict = [];
+
 			for (int i = 0; i < offsets.Count; i++)
 			{
 				var offset = offsets[i];
@@ -32,18 +32,13 @@ namespace CTFAK.CCN.Chunks.Objects
 					anim.Read(reader);
 					AnimationDict.Add(i, anim);
 				}
-				//else
-				//{
-				//    AnimationDict.Add(i, new Animation());
-				//}
 			}
 		}
 	}
 
 	public class Animation : ChunkLoader
 	{
-		public Dictionary<int, AnimationDirection> DirectionDict = new Dictionary<int, AnimationDirection>();
-
+		public Dictionary<int, AnimationDirection> DirectionDict = [];
 
 		public override void Read(ByteReader reader)
 		{
@@ -54,7 +49,7 @@ namespace CTFAK.CCN.Chunks.Objects
 				offsets.Add(reader.ReadInt16());
 			}
 
-			DirectionDict = new Dictionary<int, AnimationDirection>();
+			DirectionDict = [];
 			for (int i = 0; i < offsets.Count; i++)
 			{
 				var offset = offsets[i];
@@ -65,11 +60,6 @@ namespace CTFAK.CCN.Chunks.Objects
 					dir.Read(reader);
 					DirectionDict.Add(i, dir);
 				}
-				//else
-				//{
-				//    DirectionDict.Add(i, new AnimationDirection());
-				//}
-
 			}
 		}
 	}
@@ -81,9 +71,7 @@ namespace CTFAK.CCN.Chunks.Objects
 		public bool HasSingle;
 		public int Repeat;
 		public int BackTo;
-		public List<int> Frames = new List<int>();
-
-
+		public List<int> Frames = [];
 
 		public override void Read(ByteReader reader)
 		{
@@ -91,16 +79,13 @@ namespace CTFAK.CCN.Chunks.Objects
 			MaxSpeed = reader.ReadSByte();
 			Repeat = reader.ReadInt16();
 			BackTo = reader.ReadInt16();
+
 			var frameCount = reader.ReadUInt16();
 			for (int i = 0; i < frameCount; i++)
 			{
 				var handle = reader.ReadInt16();
 				Frames.Add(handle);
-
-
 			}
-
-
 		}
 	}
 }

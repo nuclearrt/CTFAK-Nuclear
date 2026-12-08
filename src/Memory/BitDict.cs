@@ -7,10 +7,10 @@ namespace CTFAK.Memory
 {
 	public static class ByteFlag
 	{
-		public static bool GetFlag(UInt32 flagbyte, int pos)
+		public static bool GetFlag(uint flagbyte, int pos)
 		{
-			UInt32 mask = (uint)(1 << pos);
-			UInt32 result = flagbyte & mask;
+			uint mask = (uint)(1 << pos);
+			uint result = flagbyte & mask;
 			return result == mask;
 		}
 	}

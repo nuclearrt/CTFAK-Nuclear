@@ -37,17 +37,19 @@ namespace CTFAK.CCN.Chunks
 			var currentPosition = reader.Tell();
 			var size = reader.ReadInt16();
 			if (size < 0) size = (short)(size * -1);
+
 			Handle = reader.ReadInt16();
 			MagicNumber = reader.ReadInt32();
 			VersionLs = reader.ReadInt32();
 			VersionMs = reader.ReadInt32();
+
 			var extName = reader.ReadYuniversal();
 			if (extName.Length == 0)
 			{
-
 				reader.Seek(currentPosition + size);
 				return;
 			}
+
 			string[] arr;
 			arr = extName.Split('.');
 			if (!extName.Contains(".")) return;
@@ -55,12 +57,6 @@ namespace CTFAK.CCN.Chunks
 			Ext = arr[1];
 			SubType = reader.ReadYuniversal();
 			reader.Seek(currentPosition + size);
-
-			var newString = string.Empty;
-			newString += $"MagicNumber={MagicNumber}\n";
-			newString += $"VersionLs={VersionLs}\n";
-			newString += $"VersionMs={VersionMs}\n";
-			newString += $"SubType={SubType}\n";
 		}
 	}
 }

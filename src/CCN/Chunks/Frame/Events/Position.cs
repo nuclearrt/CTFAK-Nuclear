@@ -1,6 +1,4 @@
 using CTFAK.Memory;
-using CTFAK.Utils;
-using System;
 
 namespace CTFAK.MMFParser.EXE.Loaders.Events.Parameters
 {
@@ -29,11 +27,6 @@ namespace CTFAK.MMFParser.EXE.Loaders.Events.Parameters
 			TypeParent = reader.ReadInt16();
 			ObjectInfoList = reader.ReadInt16();
 			Layer = reader.ReadInt16();
-		}
-
-		public override string ToString()
-		{
-			return $"Object Info: {ObjectInfoParent}, Flags: {Flags}, X:{X}, Y:{Y}, Slope: {Slope}, Angle:{Angle}, Direction:{Direction}, TypeParent: {TypeParent}, Parent: {ObjectInfoList}, Layer: {Layer}";
 		}
 	}
 }

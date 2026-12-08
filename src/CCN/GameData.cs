@@ -1,24 +1,18 @@
-using CTFAK.CCN.Chunks;
-using CTFAK.CCN.Chunks.Banks;
-using CTFAK.CCN.Chunks.Frame;
-using CTFAK.CCN.Chunks.Objects;
-using CTFAK.Memory;
-using CTFAK.Utils;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
-using System.Linq;
-using System.Reflection.Metadata;
-using System.Text;
 using System.Threading.Tasks;
-using CTFAK.EXE;
-using CTFAK.MMFParser.EXE.Loaders;
-using CTFAK.FileReaders;
+using CTFAK.Memory;
+using CTFAK.Utils;
+using CTFAK.CCN.Chunks;
+using CTFAK.CCN.Chunks.Banks;
+using CTFAK.CCN.Chunks.Frame;
+using CTFAK.CCN.Chunks.Objects;
 using CTFAK.Core.CCN.Chunks;
-using System.Reflection.Metadata.Ecma335;
 using CTFAK.Core.CCN.Chunks.Banks.ImageBank;
 using CTFAK.Core.CCN.Chunks.Banks.SoundBank;
+using CTFAK.MMFParser.EXE.Loaders;
 
 namespace CTFAK.CCN
 {
@@ -75,7 +69,7 @@ namespace CTFAK.CCN
 
 			if (magic == "PAMU") Settings.Unicode = true;
 			else if (magic == "PAME") Settings.Unicode = false;
-			else Logger.Log("Couldn't found any known headers: " + magic, true, ConsoleColor.Red); //Header not found
+			else Logger.Log("Couldn't found any known headers: " + magic, LogLevel.Error); //Header not found
 
 			runtimeVersion = (short)reader.ReadUInt16();
 			runtimeSubversion = (short)reader.ReadUInt16();
@@ -402,7 +396,6 @@ Music.Read(chunkReader);*/
 			{
 				readingTask.Wait();
 			}
-			if (Settings.Fusion3Seed) Logger.LogWarning("Seeded Fusion 3");
 		}
 	}
 }

@@ -1,5 +1,4 @@
 using CTFAK.Memory;
-using CTFAK.Utils;
 
 namespace CTFAK.MMFParser.EXE.Loaders.Events.Parameters
 {
@@ -14,11 +13,6 @@ namespace CTFAK.MMFParser.EXE.Loaders.Events.Parameters
 			ObjectInfoList = reader.ReadInt16();
 			ObjectInfo = reader.ReadUInt16();
 			ObjectType = reader.ReadInt16();
-		}
-
-		public override string ToString()
-		{
-			return $"Object {ObjectInfoList} {ObjectInfo} {ObjectType}";
 		}
 	}
 }

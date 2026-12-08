@@ -1,12 +1,11 @@
 using CTFAK.Memory;
-using System;
 using System.Collections.Generic;
 
 namespace CTFAK.CCN.Chunks
 {
 	public class AppMenu : ChunkLoader
 	{
-		public List<AppMenuItem> Items = new List<AppMenuItem>();
+		public List<AppMenuItem> Items = [];
 		public List<byte> AccelShift;
 		public List<short> AccelKey;
 		public List<short> AccelId;
@@ -26,9 +25,9 @@ namespace CTFAK.CCN.Chunks
 			Load(reader);
 
 			reader.Seek(currentPosition + accelOffset);
-			AccelShift = new List<byte>();
-			AccelKey = new List<short>();
-			AccelId = new List<short>();
+			AccelShift = [];
+			AccelKey = [];
+			AccelId = [];
 			for (int i = 0; i < accelSize / 8; i++)
 			{
 				AccelShift.Add(reader.ReadByte());
@@ -64,8 +63,8 @@ namespace CTFAK.CCN.Chunks
 	public class AppMenuItem : ChunkLoader
 	{
 		public string Name = "";
-		public Int16 Flags = 0;
-		public Int16 Id = 0;
+		public short Flags = 0;
+		public short Id = 0;
 		public string Mnemonic = null;
 
 		public override void Read(ByteReader reader)

@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.Drawing;
-using System.Xml.Schema;
 using CTFAK.Memory;
 using CTFAK.Utils;
 
@@ -61,14 +60,17 @@ namespace CTFAK.CCN.Chunks.Objects
 	public class Paragraph : ChunkLoader
 	{
 		public ushort FontHandle;
-		public BitDict Flags = new BitDict(new string[]{
-						"HorizontalCenter",
-						"RightAligned",
-						"VerticalCenter",
-						"BottomAligned",
-						"None", "None", "None", "None",
-						"Correct",
-						"Relief"});
+		public BitDict Flags = new(
+		[
+			"HorizontalCenter",
+			"RightAligned",
+			"VerticalCenter",
+			"BottomAligned",
+			"None", "None", "None", "None",
+			"Correct",
+			"Relief"
+		]);
+
 		public string Value;
 		public Color Color;
 
@@ -81,7 +83,6 @@ namespace CTFAK.CCN.Chunks.Objects
 				Color = reader.ReadColor();
 				Flags.flag = reader.ReadUInt16();
 				Value = reader.ReadYuniversal();
-
 			}
 			else
 			{

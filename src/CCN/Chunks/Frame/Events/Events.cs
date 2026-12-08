@@ -378,7 +378,7 @@ namespace CTFAK.CCN.Chunks.Frame
 			if (Loader != null) Loader.Read(reader);
 			else
 			{
-				Logger.LogWarning("Loader is null: " + Code);
+				Logger.Log("Loader is null: " + Code, LogLevel.Warning);
 				return;
 			}
 
