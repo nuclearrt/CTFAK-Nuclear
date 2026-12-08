@@ -17,64 +17,65 @@ namespace CTFAK.CCN.Chunks
 		public int InitialScore;
 		public int InitialLives;
 		public int NumberOfFrames;
-		public BitDict Flags = new BitDict(new string[]
-		{
-						"HeadingMaximized",
-						"NoHeading",
-						"FitInsideBars",
-						"MachineIndependentSpeed",
-						"ResizeDisplay",
-						"MusicOn",
-						"SoundOn",
-						"DontDisplayMenu",
-						"MenuBar",
-						"MaximizedOnBoot",
-						"MultiSamples",
-						"ChangeResolutionMode",
-						"SwitchToFromFullscreen",
-						"Protected",
-						"Copyright",
-						"OneFile"
-		});
-		public BitDict NewFlags = new BitDict(new string[]
-		{
-						"SamplesOverFrames",
-						"RelocFiles",
-						"RunFrame",
-						"PlaySamplesWhenUnfocused",
-						"NoMinimizeBox",
-						"NoMaximizeBox",
-						"NoThickFrame",
-						"DoNotCenterFrame",
-						"IgnoreInputOnScreensaver",
-						"DisableClose",
-						"HiddenAtStart",
-						"VisualThemes",
-						"VSync",
-						"RunWhenMinimized",
-						"MDI",
-						"RunWhileResizing"
-		});
+		public BitDict Flags = new(
+		[
+			"HeadingMaximized",
+			"NoHeading",
+			"FitInsideBars",
+			"MachineIndependentSpeed",
+			"ResizeDisplay",
+			"MusicOn",
+			"SoundOn",
+			"DontDisplayMenu",
+			"MenuBar",
+			"MaximizedOnBoot",
+			"MultiSamples",
+			"ChangeResolutionMode",
+			"SwitchToFromFullscreen",
+			"Protected",
+			"Copyright",
+			"OneFile"
+		]);
 
-		public BitDict OtherFlags = new BitDict(new string[]
-		{
-						"DebuggerShortcuts",
-						"Unknown1",
-						"Unknown2",
-						"DontShareSubData",
-						"Unknown3",
-						"Unknown4",
-						"Unknown5",
-						"ShowDebugger",
-						"Unknown6",
-						"Unknown7",
-						"Unknown8",
-						"Unknown9",
-						"Unknown10",
-						"Unknown11",
-						"Direct3D9or11",
-						"Direct3D8or11"
-		});
+		public BitDict NewFlags = new(
+		[
+			"SamplesOverFrames",
+			"RelocFiles",
+			"RunFrame",
+			"PlaySamplesWhenUnfocused",
+			"NoMinimizeBox",
+			"NoMaximizeBox",
+			"NoThickFrame",
+			"DoNotCenterFrame",
+			"IgnoreInputOnScreensaver",
+			"DisableClose",
+			"HiddenAtStart",
+			"VisualThemes",
+			"VSync",
+			"RunWhenMinimized",
+			"MDI",
+			"RunWhileResizing"
+		]);
+
+		public BitDict OtherFlags = new(
+		[
+			"DebuggerShortcuts",
+			"Unknown1",
+			"Unknown2",
+			"DontShareSubData",
+			"Unknown3",
+			"Unknown4",
+			"Unknown5",
+			"ShowDebugger",
+			"Unknown6",
+			"Unknown7",
+			"Unknown8",
+			"Unknown9",
+			"Unknown10",
+			"Unknown11",
+			"Direct3D9or11",
+			"Direct3D8or11"
+		]);
 
 		public Color BorderColor;
 		public int FrameRate;

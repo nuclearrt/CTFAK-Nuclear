@@ -1,14 +1,9 @@
 using CTFAK.CCN.Chunks.Objects;
 using CTFAK.Memory;
 using CTFAK.Utils;
-using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
-using System.Linq;
-using System.Reflection.Emit;
-using System.Text;
-using System.Threading.Tasks;
 using static CTFAK.CCN.Chunks.Objects.ObjectInfo;
 
 namespace CTFAK.CCN.Chunks.Frame
@@ -57,29 +52,29 @@ namespace CTFAK.CCN.Chunks.Frame
 		public int height;
 		public Color background;
 		public Events events;
-		public BitDict flags = new BitDict(new string[]
-		{
-						"DisplayTitle",
-						"GrabDesktop",
-						"KeepDisplay",
-						"Unk1",
-						"Unk2",
-						"HandleCollision",
-						"Unk3",
-						"Unk4",
-						"ResizeAtStart",
-						"Unk5",
-						"Unk6",
-						"Unk7",
-						"Unk8",
-						"Unk9",
-						"Unk10",
-						"TimeMovements",
-						"Unk11",
-						"Unk12",
-						"DontInclude",
-						"DontEraseBG"
-		});
+		public BitDict flags = new BitDict(
+		[
+			"DisplayTitle",
+			"GrabDesktop",
+			"KeepDisplay",
+			"Unk1",
+			"Unk2",
+			"HandleCollision",
+			"Unk3",
+			"Unk4",
+			"ResizeAtStart",
+			"Unk5",
+			"Unk6",
+			"Unk7",
+			"Unk8",
+			"Unk9",
+			"Unk10",
+			"TimeMovements",
+			"Unk11",
+			"Unk12",
+			"DontInclude",
+			"DontEraseBG"
+		]);
 		public List<ObjectInstance> objects = new();
 		public Layers layers;
 		public List<Color> palette;

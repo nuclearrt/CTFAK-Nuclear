@@ -3,7 +3,6 @@ using CTFAK.Core.Utils;
 using CTFAK.Memory;
 using CTFAK.Utils;
 using K4os.Compression.LZ4;
-using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Imaging;
 using System.Runtime.InteropServices;
