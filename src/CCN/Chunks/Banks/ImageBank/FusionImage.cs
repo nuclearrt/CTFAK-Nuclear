@@ -3,10 +3,10 @@ using CTFAK.Core.Utils;
 using CTFAK.Memory;
 using CTFAK.Utils;
 using K4os.Compression.LZ4;
+using System;
 using System.Drawing;
 using System.Drawing.Imaging;
 using System.Runtime.InteropServices;
-using System.Threading.Tasks;
 
 namespace CTFAK.Core.CCN.Chunks.Banks.ImageBank
 {
@@ -20,7 +20,6 @@ namespace CTFAK.Core.CCN.Chunks.Banks.ImageBank
 	// 4 - android, no transparency, 2 bytes per pixel, 5 bits per channel
 
 	// 5 - android, no transparency, JPEG
-
 
 	// 4 - normal, 24 bits per color, 8 bit-deep alpha mask at the end
 	// 4 - mmf1.5, i don't like that
@@ -44,91 +43,75 @@ namespace CTFAK.Core.CCN.Chunks.Banks.ImageBank
 
 		public int Checksum;
 
-		public BitDict Flags = new(new[]
-		{
-						"RLE",
-						"RLEW",
-						"RLET",
-						"LZX",
-						"Alpha",
-						"ACE",
-						"Mac",
-						"RGBA"
-				});
+		public BitDict Flags = new(
+		[
+			"RLE",
+			"RLEW",
+			"RLET",
+			"LZX",
+			"Alpha",
+			"ACE",
+			"Mac",
+			"RGBA"
+		]);
 
 		public byte GraphicMode;
 
 		public bool IsMFA;
-		public byte[] newImageData;
 
-		public int onepointfiveDecompressedSize;
-		public int onepointfiveStart;
-		public Bitmap realBitmap;
 		public int references;
 		public Color Transparent;
-		public static bool logged = false;
 
-		public Bitmap bitmap
+		public Bitmap Bitmap
 		{
 			get
 			{
-				if (realBitmap == null)
+				var realBitmap = new Bitmap(Width, Height);
+				var bmpData = realBitmap.LockBits(new Rectangle(0, 0, Width, Height), ImageLockMode.WriteOnly, PixelFormat.Format32bppArgb);
+
+				byte[] colorArray = null;
+
+				switch (GraphicMode)
 				{
-					realBitmap = new Bitmap(Width, Height);
-					var bmpData = realBitmap.LockBits(new Rectangle(0, 0, Width, Height),
-																						ImageLockMode.WriteOnly,
-																						PixelFormat.Format32bppArgb);
-
-
-					byte[] colorArray = null;
-
-					//if (!logged)
-					//{
-					//logged = true;
-					//Logger.Log("GRAPHIC MODE: " + GraphicMode);
-					//}
-
-					switch (GraphicMode)
-					{
-						case 0:
-							colorArray = ImageTranslator.AndroidMode0ToRGBA(imageData, Width, Height, false);
-							break;
-						case 1:
-							colorArray = ImageTranslator.AndroidMode1ToRGBA(imageData, Width, Height, false);
-							break;
-						case 2:
-							colorArray = ImageTranslator.AndroidMode2ToRGBA(imageData, Width, Height, false);
-							break;
-						case 3:
-							colorArray = ImageTranslator.AndroidMode3ToRGBA(imageData, Width, Height, false);
-							break;
-						case 4:
-							colorArray = ImageTranslator.Normal24BitMaskedToRGBA(imageData, Width, Height, Flags["Alpha"], Transparent, false);
-							break;
-						case 5:
-							colorArray = ImageTranslator.AndroidMode5ToRGBA(imageData, Width, Height, Flags["Alpha"]);
-							break;
-						case 6:
-							colorArray = ImageTranslator.Normal15BitToRGBA(imageData, Width, Height, false, Transparent);
-							break;
-						case 7:
-							colorArray = ImageTranslator.Normal16BitToRGBA(imageData, Width, Height, Flags["Alpha"], Transparent);
-							break;
-						case 8:
-							colorArray = ImageTranslator.TwoFivePlusToRGBA(imageData, Width, Height, Flags["Alpha"], Transparent, Flags["RGBA"]);
-							break;
-					}
-					if (colorArray == null)
-						Logger.Log("colorArray is null for image mode " + GraphicMode, LogLevel.Warning);
-					Marshal.Copy(colorArray, 0, bmpData.Scan0, colorArray.Length);
-
-					realBitmap.UnlockBits(bmpData);
+					case 0:
+						colorArray = ImageTranslator.AndroidMode0ToRGBA(imageData, Width, Height, false);
+						break;
+					case 1:
+						colorArray = ImageTranslator.AndroidMode1ToRGBA(imageData, Width, Height, false);
+						break;
+					case 2:
+						colorArray = ImageTranslator.AndroidMode2ToRGBA(imageData, Width, Height, false);
+						break;
+					case 3:
+						colorArray = ImageTranslator.AndroidMode3ToRGBA(imageData, Width, Height, false);
+						break;
+					case 4:
+						colorArray = ImageTranslator.Normal24BitMaskedToRGBA(imageData, Width, Height, Flags["Alpha"], Transparent, false);
+						break;
+					case 5:
+						colorArray = ImageTranslator.AndroidMode5ToRGBA(imageData, Width, Height, Flags["Alpha"]);
+						break;
+					case 6:
+						colorArray = ImageTranslator.Normal15BitToRGBA(imageData, Width, Height, false, Transparent);
+						break;
+					case 7:
+						colorArray = ImageTranslator.Normal16BitToRGBA(imageData, Width, Height, Flags["Alpha"], Transparent);
+						break;
+					case 8:
+						colorArray = ImageTranslator.TwoFivePlusToRGBA(imageData, Width, Height, Flags["Alpha"], Transparent, Flags["RGBA"]);
+						break;
 				}
+
+				if (colorArray == null)
+					Logger.Log("colorArray is null for image mode " + GraphicMode, LogLevel.Warning);
+
+				Marshal.Copy(colorArray, 0, bmpData.Scan0, colorArray.Length);
+
+				realBitmap.UnlockBits(bmpData);
 
 				return realBitmap;
 			}
 		}
-#pragma warning restore CA1416
 
 		public void FromBitmap(Bitmap bmp)
 		{
@@ -205,78 +188,50 @@ namespace CTFAK.Core.CCN.Chunks.Banks.ImageBank
 
 		public override void Read(ByteReader reader)
 		{
-
-			var start = reader.Tell();
-			var dataSize = 0;
-
 			Handle = reader.ReadInt32();
 			if (Settings.Build >= 284 && !IsMFA)
 				Handle--;
 
 			if (!IsMFA)
+				throw new Exception("only MFA reads a FusionImage");
+
+			ByteReader decompressedReader;
+			decompressedReader = reader;
+			Checksum = decompressedReader.ReadInt32();
+			references = decompressedReader.ReadInt32();
+			if (Settings.TwoFivePlus)
+				decompressedReader.Skip(4);
+			int dataSize = decompressedReader.ReadInt32();
+			decompressedReader = new ByteReader(decompressedReader.ReadBytes(dataSize + 20));
+			Width = decompressedReader.ReadInt16();
+			Height = decompressedReader.ReadInt16();
+			GraphicMode = decompressedReader.ReadByte();
+			Flags.flag = decompressedReader.ReadByte();
+			decompressedReader.ReadInt16();
+			HotspotX = decompressedReader.ReadInt16();
+			HotspotY = decompressedReader.ReadInt16();
+			ActionX = decompressedReader.ReadInt16();
+			ActionY = decompressedReader.ReadInt16();
+			Transparent = decompressedReader.ReadColor();
+
+			if (Settings.TwoFivePlus)
 			{
-				var decompressedSize = reader.ReadInt32();
-				var compSize = reader.ReadInt32();
-				newImageData = reader.ReadBytes(compSize);
+				var decompSizePlus = decompressedReader.ReadInt32();
+				var rawImg = decompressedReader.ReadBytes(dataSize - 4);
+				var target = new byte[decompSizePlus];
+				LZ4Codec.Decode(rawImg, target);
+				imageData = target;
 			}
-
-			var mainRead = new Task(() =>
+			else if (Flags["LZX"])
 			{
-				ByteReader decompressedReader;
-				if (!IsMFA)
-				{
-					decompressedReader = new ByteReader(Decompressor.DecompressBlock(newImageData));
-
-					newImageData = null;
-				}
-				else
-				{
-					decompressedReader = reader;
-				}
-
-				Checksum = decompressedReader.ReadInt32();
-				references = decompressedReader.ReadInt32();
-				if (Settings.TwoFivePlus)
-					decompressedReader.Skip(4);
-				dataSize = decompressedReader.ReadInt32();
-				if (IsMFA)
-					decompressedReader = new ByteReader(decompressedReader.ReadBytes(dataSize + 20));
-				Width = decompressedReader.ReadInt16();
-				Height = decompressedReader.ReadInt16();
-				GraphicMode = decompressedReader.ReadByte();
-				Flags.flag = decompressedReader.ReadByte();
-				decompressedReader.ReadInt16();
-				HotspotX = decompressedReader.ReadInt16();
-				HotspotY = decompressedReader.ReadInt16();
-				ActionX = decompressedReader.ReadInt16();
-				ActionY = decompressedReader.ReadInt16();
-				Transparent = decompressedReader.ReadColor();
-
-				if (Settings.TwoFivePlus)
-				{
-					var decompSizePlus = decompressedReader.ReadInt32();
-					var rawImg = decompressedReader.ReadBytes(dataSize - 4);
-					var target = new byte[decompSizePlus];
-					LZ4Codec.Decode(rawImg, target);
-					imageData = target;
-				}
-				else if (Flags["LZX"])
-				{
-					var decompSize = decompressedReader.ReadInt32();
-					imageData = Decompressor.DecompressBlock(decompressedReader,
-										(int)(decompressedReader.Size() - decompressedReader.Tell()));
-				}
-				else
-				{
-					imageData = decompressedReader.ReadBytes(dataSize);
-				}
-
-				newImageData = null;
-			});
-			ImageBank.imageReadingTasks.Add(mainRead);
-			if (!IsMFA && !Settings.TwoFivePlus)
-				mainRead.Start();
-			else mainRead.RunSynchronously();
+				var decompSize = decompressedReader.ReadInt32();
+				imageData = Decompressor.DecompressBlock(decompressedReader,
+									(int)(decompressedReader.Size() - decompressedReader.Tell()));
+			}
+			else
+			{
+				imageData = decompressedReader.ReadBytes(dataSize);
+			}
 		}
 	}
 }

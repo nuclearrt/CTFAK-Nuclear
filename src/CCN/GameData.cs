@@ -1,8 +1,6 @@
-using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
-using System.Threading.Tasks;
 using CTFAK.Memory;
 using CTFAK.Utils;
 using CTFAK.CCN.Chunks;
@@ -49,7 +47,7 @@ namespace CTFAK.CCN
 
 		public Dictionary<int, ObjectInfo> frameitems = new Dictionary<int, ObjectInfo>();
 
-		public List<Frame> Frames = new List<Frame>();
+		public List<Frame> Frames = [];
 		public FrameHandles frameHandles;
 		public Extensions extensions;
 
@@ -73,41 +71,32 @@ namespace CTFAK.CCN
 			productVersion = reader.ReadInt32();
 			productBuild = reader.ReadInt32();
 			Settings.Build = productBuild;
-			Logger.Log("Fusion Build: " + productBuild);
-			string gameExeName = Path.GetFileName(CTFAKCore.path);
+
 			if (CTFAKCore.parameters.Contains("-trace_chunks"))
-				Directory.CreateDirectory($"CHUNK_TRACE\\{gameExeName}");
+				Directory.CreateDirectory($"CHUNK_TRACE");
+
 			int chunkIndex = 0;
-			List<Task> readingTasks = [];
 			while (true)
 			{
 				if (reader.Tell() >= reader.Size()) break;
 				var newChunk = new Chunk();
 				var chunkData = newChunk.Read(reader);
 
-				//if (newChunk.Id == 32639) break;
 				if (newChunk.Id == 8787) Settings.gameType = Settings.GameType.TWOFIVEPLUS;
 				var chunkReader = new ByteReader(chunkData);
+
 				chunkIndex++;
-				string chunkName = "";
+
 				if (CTFAKCore.parameters.Contains("-trace_chunks"))
 				{
-					if (!ChunkList.ChunkNames.TryGetValue(newChunk.Id, out chunkName))
-					{
+					if (!ChunkList.ChunkNames.TryGetValue(newChunk.Id, out string chunkName))
 						chunkName = $"UNKNOWN-{newChunk.Id}";
-					}
 
-					Logger.Log(
-							$"Encountered chunk: {chunkName}, chunk flag: {newChunk.Flag}, exe size: {newChunk.Size}, decompressed size: {chunkData.Length}");
-					File.WriteAllBytes($"CHUNK_TRACE\\{gameExeName}\\{chunkName}-{chunkIndex}.bin", chunkData);
-					Logger.Log($"Raw chunk data written to CHUNK_TRACE\\{gameExeName}\\{chunkName}-{chunkIndex}.bin");
+					Logger.Log($"Encountered chunk: {chunkName}, chunk flag: {newChunk.Flag}, exe size: {newChunk.Size}, decompressed size: {chunkData.Length}");
+					Logger.Log($"Raw chunk data written to CHUNK_TRACE\\{chunkName}-{chunkIndex}.bin");
+					File.WriteAllBytes($"CHUNK_TRACE\\{chunkName}-{chunkIndex}.bin", chunkData);
 				}
-				string log = $"Reading Chunk {newChunk.Id}";
-				if (ChunkList.ChunkNames.TryGetValue(newChunk.Id, out chunkName))
-					log += $" ({chunkName})";
-				if (CTFAKCore.parameters.Contains("-chunk_info"))
-					log += $" (Size: {newChunk.Size}) (Offset: {reader.Tell() - newChunk.Size})";
-				//Logger.Log(log);
+
 				switch (newChunk.Id)
 				{
 					case 8739:
@@ -355,8 +344,6 @@ namespace CTFAK.CCN
 						break;
 					case 26216:
 						Sounds = new SoundBank();
-
-						if (CTFAKCore.parameters.Contains("-nosounds")) break;
 						Sounds.Read(chunkReader);
 						break;
 					case 26217: // old 21217 (invalid)
@@ -369,11 +356,6 @@ Music.Read(chunkReader);*/
 							File.WriteAllBytes("UnkChunks\\" + newChunk.Id + ".bin", chunkReader.ReadBytes());
 						break;
 				}
-			}
-
-			foreach (var readingTask in readingTasks)
-			{
-				readingTask.Wait();
 			}
 		}
 	}

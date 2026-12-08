@@ -1,7 +1,6 @@
 using CTFAK.Memory;
 using System.Collections.Generic;
 using System.Drawing;
-using CTFAK.Utils;
 
 namespace CTFAK.CCN.Chunks
 {
@@ -78,6 +77,7 @@ namespace CTFAK.CCN.Chunks
 		public short GraphicsMode;
 		public Controls Controls;
 		public int WindowsMenuIndex;
+
 		public override void Read(ByteReader reader)
 		{
 			var start = reader.Tell();

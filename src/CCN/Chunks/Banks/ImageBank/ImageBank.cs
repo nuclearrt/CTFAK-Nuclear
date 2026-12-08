@@ -3,18 +3,14 @@ using System.Threading.Tasks;
 using CTFAK.CCN.Chunks;
 using CTFAK.Memory;
 using CTFAK.Utils;
-using static CTFAK.CTFAKCore;
 
 namespace CTFAK.Core.CCN.Chunks.Banks.ImageBank
 {
 	public class ImageBank : ChunkLoader
 	{
-		public static List<Task> imageReadingTasks = new();
+		public static List<Task> imageReadingTasks = [];
 
-		public static List<Task> imageWritingTasks = new();
-		public static int realGraphicMode = 4;
-		public Dictionary<int, FusionImage> Items = new();
-		public static event SaveHandler OnImageLoaded;
+		public Dictionary<int, FusionImage> Items = [];
 
 		public string bankHash = "";
 
@@ -26,17 +22,11 @@ namespace CTFAK.Core.CCN.Chunks.Banks.ImageBank
 		}
 		public override void Read(ByteReader reader)
 		{
-			// tysm LAK
-			// This comment doesn't belong here, but I'm still keeping it
-			if (CTFAKCore.parameters.Contains("-noimg")) return;
-
 			var count = reader.ReadInt32();
-
 			for (var i = 0; i < count; i++)
 			{
 				var newImg = CreateImage();
 				newImg.Read(reader);
-				OnImageLoaded?.Invoke(i, count);
 				Items.Add(newImg.Handle, newImg);
 				bankHash += newImg.Checksum;
 

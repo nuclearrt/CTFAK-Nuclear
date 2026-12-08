@@ -6,27 +6,23 @@ namespace CTFAK.Core.CCN.Chunks.Banks.SoundBank
 {
 	public class SoundBank : ChunkLoader
 	{
-		public static event CTFAKCore.SaveHandler OnSoundLoaded;
-
-		public int NumOfItems = 0;
-		public int References = 0;
-		public List<SoundItem> Items = new List<SoundItem>();
+		public List<SoundItem> Items = [];
 		public bool IsCompressed = true;
 
 		public string bankHash = "";
 
 		public override void Read(ByteReader reader)
 		{
-			Items = new List<SoundItem>();
-			NumOfItems = reader.ReadInt32();
+			Items = [];
+			int numOfItems = reader.ReadInt32();
 
-			for (int i = 0; i < NumOfItems; i++)
+			for (int i = 0; i < numOfItems; i++)
 			{
 				var item = new SoundItem();
 
 				item.IsCompressed = IsCompressed;
 				item.Read(reader);
-				OnSoundLoaded?.Invoke(i, NumOfItems);
+
 				bankHash += item.Checksum;
 
 				Items.Add(item);

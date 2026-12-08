@@ -4,7 +4,6 @@ using CTFAK.Memory;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
-using static CTFAK.CTFAKCore;
 
 namespace CTFAK.MMFParser.MFA.Loaders
 {
@@ -13,7 +12,6 @@ namespace CTFAK.MMFParser.MFA.Loaders
 		private int _paletteEntries;
 		public Dictionary<int, FusionImage> Items = [];
 		public List<Color> Palette = new Color[256].ToList();
-		public event SaveHandler OnImageLoaded;
 
 		public override void Read(ByteReader reader)
 		{
@@ -30,7 +28,6 @@ namespace CTFAK.MMFParser.MFA.Loaders
 				var item = new FusionImage();
 				item.IsMFA = true;
 				item.Read(reader);
-				OnImageLoaded?.Invoke(i, count);
 				Items.TryAdd(item.Handle, item);
 			}
 

@@ -7,13 +7,12 @@ namespace CTFAK.CCN.Chunks.Banks
 {
 	public class MusicBank : ChunkLoader
 	{
-		public int NumOfItems = 0;
-		public List<MusicFile> Items = new List<MusicFile>();
+		public List<MusicFile> Items = [];
 
 		public override void Read(ByteReader reader)
 		{
-			NumOfItems = reader.ReadInt32();
-			for (int i = 0; i < NumOfItems; i++)
+			int numOfItems = reader.ReadInt32();
+			for (int i = 0; i < numOfItems; i++)
 			{
 				var item = new MusicFile();
 				item.Read(reader);

@@ -326,7 +326,7 @@ namespace CTFAK.MFA
 
 					if (!Icons.Items.ContainsKey(num1) && !Icons.Items.ContainsKey(num2))
 					{
-						Logger.Log($"One of the icon images: {num1}, {num2} is not found in the icon bank. doing hack");
+						Logger.Log($"One of the icon images: {num1}, {num2} is not found in the icon bank. doing hack", LogLevel.Warning);
 
 						//i have only seen this issue with my test mfa - shishkabob
 						num2 = num1 - 1;

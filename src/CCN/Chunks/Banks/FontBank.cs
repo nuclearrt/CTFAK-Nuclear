@@ -7,7 +7,6 @@ namespace CTFAK.CCN.Chunks.Banks
 	public class FontBank : ChunkLoader
 	{
 		public bool Compressed;
-		public bool Debug;
 		public List<FontItem> Items = [];
 
 		public string bankHash = "";
@@ -16,9 +15,9 @@ namespace CTFAK.CCN.Chunks.Banks
 		{
 			var count = reader.ReadInt32();
 			int offset = 0;
-			if (Settings.Build > 284 && !Debug) offset = -1;
+			if (Settings.Build > 284) offset = -1;
 
-			Items = new List<FontItem>();
+			Items = [];
 			for (int i = 0; i < count; i++)
 			{
 				var item = new FontItem();
@@ -42,12 +41,11 @@ namespace CTFAK.CCN.Chunks.Banks
 		public override void Read(ByteReader reader)
 		{
 			Handle = reader.ReadUInt32();
-			ByteReader dataReader = null;
+			ByteReader dataReader;
 			if (Compressed)
-			{
 				dataReader = Decompressor.DecompressAsReader(reader, out var decompSize);
-			}
-			else dataReader = reader;
+			else
+				dataReader = reader;
 
 			var currentPos = dataReader.Tell();
 			Checksum = dataReader.ReadInt32();
@@ -55,8 +53,6 @@ namespace CTFAK.CCN.Chunks.Banks
 			var size = dataReader.ReadInt32();
 			Value = new LogFont();
 			Value.Read(dataReader);
-
-
 		}
 	}
 
@@ -113,7 +109,7 @@ namespace CTFAK.CCN.Chunks.Banks
 
 	public class TrueTypeMeta : ChunkLoader
 	{
-		public List<TTM> TTFMetas = new List<TTM>();
+		public List<TTM> TTFMetas = [];
 
 		public override void Read(ByteReader reader)
 		{
@@ -161,7 +157,7 @@ namespace CTFAK.CCN.Chunks.Banks
 
 	public class TrueTypeFonts : ChunkLoader
 	{
-		public List<byte[]> Fonts = new();
+		public List<byte[]> Fonts = [];
 
 		public override void Read(ByteReader reader)
 		{
