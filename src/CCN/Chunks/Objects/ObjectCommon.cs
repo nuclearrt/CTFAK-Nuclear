@@ -1,11 +1,10 @@
 using CTFAK.Core.CCN.Chunks.Objects;
 using CTFAK.Memory;
-using CTFAK.Utils;
 using System.Drawing;
 
 namespace CTFAK.CCN.Chunks.Objects
 {
-	public class ObjectCommon : ChunkLoader
+	public class ObjectCommon(ObjectInfo parent) : ChunkLoader
 	{
 		private short _valuesOffset;
 		private short _stringsOffset;
@@ -26,7 +25,6 @@ namespace CTFAK.CCN.Chunks.Objects
 		public short SystemObjectOffset => _systemObjectOffset;
 		public short CounterOffset => _counterOffset;
 		public short ExtensionOffset => _extensionOffset;
-
 
 		public string Identifier;
 
@@ -84,7 +82,7 @@ namespace CTFAK.CCN.Chunks.Objects
 		]);
 
 		public Color BackColor;
-		public ObjectInfo Parent;
+		public ObjectInfo Parent = parent;
 		public Counters Counters;
 		public SubApplication SubApplication;
 		public byte[] ExtensionData;
@@ -98,31 +96,26 @@ namespace CTFAK.CCN.Chunks.Objects
 		public Counter Counter;
 		public short[] _qualifiers = new short[8];
 
-		public ObjectCommon(ObjectInfo parent) { this.Parent = parent; }
 		public override void Read(ByteReader reader)
 		{
 			var currentPosition = reader.Tell();
 
-			reader.Skip(6);
-			bool check = reader.ReadInt32() == 0;
-			reader.Skip(-6);
+			reader.Skip(4);
 
 			_animationsOffset = reader.ReadInt16();
 			_movementsOffset = reader.ReadInt16();
+
 			reader.Skip(2);
 			reader.Skip(2);
+
 			_extensionOffset = reader.ReadInt16();
 			_counterOffset = reader.ReadInt16();
 
 			Flags.flag = reader.ReadUInt32();
 
-			//var end = reader.Tell() + 8 * 2;
 			for (int i = 0; i < 8; i++)
-			{
 				_qualifiers[i] = reader.ReadInt16();
-			}
 
-			//reader.Seek(end);
 			_systemObjectOffset = reader.ReadInt16();
 			_valuesOffset = reader.ReadInt16();
 			_stringsOffset = reader.ReadInt16();

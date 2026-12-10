@@ -19,7 +19,6 @@ namespace CTFAK.MFA
 		public int IconHandle;
 		public MFAChunks Chunks;
 		public ChunkLoader Loader;
-		public MFAObjectFlags FlagWriter;
 
 		public override void Read(ByteReader reader)
 		{

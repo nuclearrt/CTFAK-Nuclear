@@ -1,6 +1,5 @@
 using System.Drawing;
 using CTFAK.Memory;
-using CTFAK.Utils;
 
 namespace CTFAK.CCN.Chunks.Objects
 {
@@ -81,6 +80,7 @@ namespace CTFAK.CCN.Chunks.Objects
 			BorderColor = reader.ReadColor();
 			ShapeType = reader.ReadInt16();
 			FillType = reader.ReadInt16();
+
 			if (ShapeType == 1)
 			{
 				LineFlags = reader.ReadInt16();

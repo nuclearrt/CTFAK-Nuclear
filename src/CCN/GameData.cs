@@ -40,20 +40,22 @@ namespace CTFAK.CCN
 
 		public ChunkOffsets chunkOffsets;
 
-		public FontBank Fonts = new FontBank();
-		public SoundBank Sounds = new SoundBank();
-		public MusicBank Music = new MusicBank();
-		public ImageBank Images = new ImageBank();
+		public FontBank Fonts = new();
+		public SoundBank Sounds = new();
+		public MusicBank Music = new();
+		public ImageBank Images = new();
 
-		public Dictionary<int, ObjectInfo> frameitems = new Dictionary<int, ObjectInfo>();
+		public Dictionary<int, ObjectInfo> frameitems = [];
 
 		public List<Frame> Frames = [];
 		public FrameHandles frameHandles;
 		public Extensions extensions;
 
-		public Shaders shaders = new Shaders();
+		public Shaders shaders = new();
+
 		public GlobalStrings globalStrings;
 		public GlobalValues globalValues;
+
 		public ExtData extData;
 		public BinaryFiles binaryFiles = new();
 		public TrueTypeFonts ttfs;

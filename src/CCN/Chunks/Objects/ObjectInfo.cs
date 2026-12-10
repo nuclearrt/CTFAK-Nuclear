@@ -21,8 +21,6 @@ namespace CTFAK.CCN.Chunks.Objects
 		public byte blend;
 
 		public ShaderData shaderData = new();
-		//public int shaderId;
-		//public List<ByteReader> effectItems;
 
 		public class ShaderParameter
 		{
@@ -30,12 +28,13 @@ namespace CTFAK.CCN.Chunks.Objects
 			public int ValueType;
 			public object Value;
 		}
+
 		public class ShaderData
 		{
 			public bool hasShader = false;
 			public string name;
 			public int ShaderHandle;
-			public List<ShaderParameter> parameters = new();
+			public List<ShaderParameter> parameters = [];
 		}
 
 		public override void Read(ByteReader reader)
@@ -56,6 +55,7 @@ namespace CTFAK.CCN.Chunks.Objects
 						Flags = chunkReader.ReadInt16();
 						chunkReader.Skip(2);
 						InkEffect = chunkReader.ReadByte();
+
 						if (InkEffect != 1)
 						{
 							chunkReader.Skip(3);
@@ -74,11 +74,6 @@ namespace CTFAK.CCN.Chunks.Objects
 							chunkReader.Skip(3);
 						}
 
-						if (Settings.gameType == Settings.GameType.MMF2)
-						{
-							rgbCoeff = Color.White;
-							blend = 255;
-						}
 						break;
 					case 17477:
 						name = chunkReader.ReadYuniversal();

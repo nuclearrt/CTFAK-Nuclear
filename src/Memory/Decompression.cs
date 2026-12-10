@@ -1,6 +1,5 @@
-using System;
 using System.IO;
-using Ionic.Zlib;
+using System.IO.Compression;
 
 namespace CTFAK.Memory
 {
@@ -21,12 +20,17 @@ namespace CTFAK.Memory
 
 		public static byte[] DecompressBlock(byte[] data)
 		{
-			return ZlibStream.UncompressBuffer(data);
+			using var inputStream = new MemoryStream(data);
+			using var zlibStream = new ZLibStream(inputStream, CompressionMode.Decompress);
+			using var outputStream = new MemoryStream();
+
+			zlibStream.CopyTo(outputStream);
+			return outputStream.ToArray();
 		}
 
 		public static byte[] DecompressBlock(ByteReader reader, int size)
 		{
-			return ZlibStream.UncompressBuffer(reader.ReadBytes(size));
+			return DecompressBlock(reader.ReadBytes(size));
 		}
 	}
 }

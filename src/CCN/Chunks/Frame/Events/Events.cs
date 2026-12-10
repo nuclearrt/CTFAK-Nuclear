@@ -1,7 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
-using System.Linq;
 using CTFAK.Memory;
 using CTFAK.MMFParser.EXE.Loaders.Events.Expressions;
 using CTFAK.MMFParser.EXE.Loaders.Events.Parameters;
@@ -21,9 +19,9 @@ namespace CTFAK.CCN.Chunks.Frame
 		public int MaxObjectInfo;
 		public int NumberOfPlayers;
 		public int OptionFlags;
-		public List<Quailifer> QualifiersList = new List<Quailifer>();
-		public List<int> NumberOfConditions = new List<int>();
-		public List<EventGroup> Items = new List<EventGroup>();
+		public List<Quailifer> QualifiersList = [];
+		public List<int> NumberOfConditions = [];
+		public List<EventGroup> Items = [];
 
 		public static int IdentifierCounter;
 
@@ -83,7 +81,7 @@ namespace CTFAK.CCN.Chunks.Frame
 		public int ObjectInfo;
 		public int Type;
 		public int Qualifier;
-		List<int> _objects = new List<int>();
+		List<int> _objects = [];
 
 		public override void Read(ByteReader reader)
 		{
@@ -100,12 +98,11 @@ namespace CTFAK.CCN.Chunks.Frame
 		public int RestrictCpt;
 		public int Identifier;
 		public int Undo;
-		public List<Condition> Conditions = new List<Condition>();
-		public List<Action> Actions = new List<Action>();
+		public List<Condition> Conditions = [];
+		public List<Action> Actions = [];
 		public int Size;
 		public byte NumberOfConditions;
 		public byte NumberOfActions;
-		public bool isMFA = false;
 
 		public bool IsGlobal { get; set; } = false;
 
@@ -283,7 +280,7 @@ namespace CTFAK.CCN.Chunks.Frame
 		public int ObjectInfoList;
 
 		public byte NumberOfParameters;
-		public List<Parameter> Items = new List<Parameter>();
+		public List<Parameter> Items = [];
 
 		public override void Read(ByteReader reader)
 		{
@@ -316,15 +313,6 @@ namespace CTFAK.CCN.Chunks.Frame
 				item.Read(reader);
 				Items.Add(item);
 			}
-
-			//Logger.Log(this);
-			//Console.ReadKey();
-		}
-		public override string ToString()
-		{
-			//return Preprocessor.ProcessCondition(this);
-			//return $"Condition {(Constants.ObjectType)ObjectType}=={Names.ConditionNames[ObjectType][Num]}{(Items.Count > 0 ? "-"+Items[0].ToString() : " ")}";
-			return $"Condition {(Constants.ObjectType)ObjectType}=={Num}{(Items.Count > 0 ? "-" + Items[0].Loader.ToString() : " ")} Params: {Items.Count}";
 		}
 	}
 
@@ -351,14 +339,6 @@ namespace CTFAK.CCN.Chunks.Frame
 				item.Read(reader);
 				Items.Add(item);
 			}
-			//Logger.Log(this);
-		}
-		public override string ToString()
-		{
-			string str = $"Action {ObjectType} : {Num} : {Flags} : {OtherFlags} : {DefType} : {ObjectInfo} : {ObjectInfoList} : Params: {NumberOfParameters}";
-			foreach (var param in Items)
-				str += " : " + param.Loader.ToString();
-			return str;
 		}
 	}
 
@@ -402,6 +382,7 @@ namespace CTFAK.CCN.Chunks.Frame
 				else return null;
 			}
 		}
+
 		public static ChunkLoader LoadParameter(int code, ByteReader reader)
 		{
 			ChunkLoader item = null;

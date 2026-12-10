@@ -13,8 +13,10 @@ namespace CTFAK.MMFParser.EXE.Loaders
 		{
 			var start = reader.Tell();
 			var count = reader.ReadInt32();
-			List<int> offsets = new List<int>();
-			ShaderList = new Dictionary<int, Shader>();
+
+			List<int> offsets = [];
+			ShaderList = [];
+
 			for (int i = 0; i < count; i++)
 			{
 				offsets.Add(reader.ReadInt32());
