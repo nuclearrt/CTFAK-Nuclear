@@ -95,6 +95,8 @@ namespace CTFAK.CCN.Chunks.Frame
 		public byte blend;
 		public int randomSeed;
 		public int movementTimer = 60;
+		public short joystick;
+		public short iPhoneOptions;
 
 		public override void Read(ByteReader reader)
 		{
@@ -273,8 +275,8 @@ case 13120: // Additional Items Instances
 						}
 						break;
 					case 13130: // iPhone Settings
-						var Joystick = chunkReader.ReadInt16();
-						var iPhoneOptions = chunkReader.ReadInt16();
+						joystick = chunkReader.ReadInt16();
+						iPhoneOptions = chunkReader.ReadInt16();
 						break;
 					/*case 13131: // Unknown
 	break;
