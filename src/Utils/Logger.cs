@@ -11,15 +11,23 @@ namespace CTFAK.Utils
 		static StreamWriter _writer;
 		static Logger()
 		{
-			File.Delete("Latest.log");
-			_writer = new StreamWriter("Latest.log", false, System.Text.Encoding.UTF8);
-			_writer.AutoFlush = true;
+			try {
+				string directory = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "NuclearRT", "Logs");
+				Directory.CreateDirectory(directory);
+				string filePath = Path.Combine(directory, "Latest.log");
+				File.Delete(filePath);
+				_writer = new StreamWriter(filePath, false, System.Text.Encoding.UTF8);
+				_writer.AutoFlush = true;
+			} catch (Exception ex) {
+				Console.WriteLine($"Error initializing logger: {ex.Message}");
+				_writer = null;
+			}
 		}
 
 		public static void Log(string text, LogLevel level = LogLevel.Info)
 		{
 			OnLogged?.Invoke(text, level);
-			_writer.WriteLine($"[{DateTime.Now:HH:mm:ss}] [{level}] {text}");
+			_writer?.WriteLine($"[{DateTime.Now:HH:mm:ss}] [{level}] {text}");
 		}
 	}
 
