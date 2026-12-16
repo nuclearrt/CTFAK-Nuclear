@@ -323,8 +323,6 @@ namespace CTFAK.CCN
 					case 13107:
 						var frame = new Frame();
 						frame.Read(chunkReader);
-						if (frame.flags.GetFlag("DontInclude"))
-							break;
 						Frames.Add(frame);
 						break;
 					case 17664:
